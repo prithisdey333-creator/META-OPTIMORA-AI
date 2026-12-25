@@ -1,0 +1,1181 @@
+{
+  "as_of": "October 21, 2026",
+  "default_weights": {
+    "growth": 25,
+    "monetization": 25,
+    "ai_fit": 20,
+    "cost_capital": 15,
+    "competitive": 15
+  },
+  "sourced_brief_context": {
+    "capex_fy2026_guidance": "$135B–$145B",
+    "q3_2026_capex": "$34.91B",
+    "q3_2026_fcf": "-$2.12B",
+    "q3_2026_total_revenue": "$64.60B (+26% YoY)",
+    "q3_2026_operating_income": "$12.99B ($22.88B excl. $9.89B legal charge)",
+    "q3_2026_foa_revenue": "$64.2B (Ads $63.1B, Other $1.1B)",
+    "q3_2026_foa_operating_income": "$17.12B",
+    "q3_2026_rl_revenue": "$443M (-6% YoY)",
+    "q3_2026_rl_operating_loss": "-$4.13B",
+    "sept_2026_family_dap": "3.64B (+3% YoY)"
+  },
+  "products": [
+    {
+      "id": "advantage-plus",
+      "product": "Meta advertising & Advantage+ AI tools",
+      "short_name": "Advantage+ Ads",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "AI ad suite ~$75B annual run rate (mid-2026); within FoA Q3 2026 ad revenue of $63.1B.",
+      "scores": {
+        "growth": 88,
+        "monetization": 96,
+        "ai_fit": 94,
+        "cost_capital": 86,
+        "competitive": 90
+      },
+      "improvement_upside": 42,
+      "current_state": {
+        "working": "Generative AI creative tools and automated Advantage+ bidding are Meta's primary cash engine, scaling to a $75B annual run rate with nearly 10M active advertisers and driving +14% average price per ad in Q3 2026.",
+        "not_working": "Rising frontier GPU inference costs for real-time ad ranking and privacy limits in iOS/EU regions require continuous model compression to sustain incremental ROAS."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Ad impressions & pricing momentum",
+          "value": "+26% YoY FoA ads ($63.1B in Q3 2026); +10% impressions, +14% price/ad",
+          "source": "Meta Q3 2026 Earnings Release",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "AI ad tools run rate",
+          "value": "$75B annual run rate (~10M advertisers using gen-AI creative)",
+          "source": "Mid-2026 Meta Ad Metrics Summary",
+          "date": "2026-07-15",
+          "type": "Reported"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "End-to-end AI targeting & creative automation",
+          "value": "94/100 direct conversion uplift proxy from Advantage+ adoption",
+          "source": "Optimora Scoring Model",
+          "date": "2026-10-21",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "High margin relative to compute cost",
+          "value": "Supports $17.12B Q3 2026 FoA operating income despite AI ramp",
+          "source": "Meta Q3 2026 Segment Financials",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "competitive",
+          "label": "First-party conversion closed-loop advantage",
+          "value": "Leads digital performance advertising alongside Google",
+          "source": "Industry Benchmark",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Self-serve video creative agents for SMBs",
+          "impact_upside_pts": 16,
+          "detail": "Auto-generate Reels-native video variants tuned by conversion outcomes for millions of small advertisers."
+        },
+        {
+          "title": "Shift inference ranking to custom MTIA chips",
+          "impact_upside_pts": 14,
+          "detail": "Lower cost per 1,000 ad auctions by migrating recommendation models off third-party GPUs."
+        },
+        {
+          "title": "Closed-loop attribution inside WhatsApp & Shops",
+          "impact_upside_pts": 12,
+          "detail": "Tie Advantage+ ad spend directly to completed messaging checkouts to lift price per ad."
+        }
+      ],
+      "capability": {
+        "score": 92,
+        "strengths": [
+          { "area": "data", "note": "3.64B daily users generate unmatched real-time conversion feedback loops." },
+          { "area": "cash", "note": "FoA generates $63.1B quarterly ad revenue to fund engineering immediately." },
+          { "area": "infrastructure", "note": "Custom MTIA inference clusters already serve production ranking." }
+        ],
+        "constraints": [
+          { "area": "regulation", "note": "EU DMA and youth privacy rules restrict cross-app data targeting." },
+          { "area": "cost", "note": "Heavy gen-AI video synthesis adds inference cost per impression." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Scaled AI-driven Advantage+ ad suite to $75B annual revenue run rate across nearly 10M advertisers.",
+          "date": "2026-07-29",
+          "source": "Meta Investor Relations",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Expanded automated generative video and image expansion tools across Reels and Feed placements.",
+          "date": "2026-09-18",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Increase revenue", "Protect cash flow"],
+        "primary_pillar": "Increase revenue",
+        "recommended_gate": "Scale",
+        "connection_summary": "Drives the Smarter Advertising revenue engine and funds the Operating Cash Flow side of the Cash-Flow Bridge."
+      },
+      "data_type": "Reported",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "instagram",
+      "product": "Instagram",
+      "short_name": "Instagram",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "Not disclosed (bundled inside Family of Apps Q3 2026 revenue of $64.2B; scored via engagement & ad proxy).",
+      "scores": {
+        "growth": 84,
+        "monetization": 90,
+        "ai_fit": 86,
+        "cost_capital": 82,
+        "competitive": 82
+      },
+      "improvement_upside": 48,
+      "current_state": {
+        "working": "Reels AI discovery and shopping ads keep Instagram as Meta's fastest-scaling consumer ad surface, anchoring youth engagement and Threads cross-pollination.",
+        "not_working": "Product-level P&L is not disclosed; fierce short-video rivalry with TikTok and YouTube Shorts keeps creator incentives and ranking compute elevated."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Engagement proxy within Family DAP",
+          "value": "Feeds 3.64B Family DAP (+3% YoY) & +10% YoY FoA ad impressions",
+          "proxy_note": "Product revenue/DAU not separately broken out; scored via FoA impression growth.",
+          "source": "Meta Q3 2026 Earnings Release",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Core Reels & Feed ad pricing proxy",
+          "value": "Estimated top contributor to $63.1B Q3 2026 FoA ad revenue",
+          "source": "Optimora Segment Allocation Model",
+          "date": "2026-10-21",
+          "type": "Illustrative"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "AI feed ranking & Threads funnel",
+          "value": "Unified AI ranking lifts session depth and creator discovery",
+          "source": "Management Commentary",
+          "date": "2026-10-21",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Server efficiency vs ad yield",
+          "value": "High ad RPM offsets video transcoding and ranking GPUs",
+          "source": "Optimora Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Short-form video & social commerce",
+          "value": "Strong creator moat, ongoing competition vs TikTok & YouTube",
+          "source": "Competitive Assessment",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Deeper native shop & DM checkout conversion",
+          "impact_upside_pts": 18,
+          "detail": "Turn creator Reels views directly into instant in-app or DM checkout without external drop-off."
+        },
+        {
+          "title": "Smaller-model ranking distillation for Reels",
+          "impact_upside_pts": 15,
+          "detail": "Route routine feed candidate scoring through distilled models to trim video GPU burn."
+        },
+        {
+          "title": "Teen safety & age-verification compliance automation",
+          "impact_upside_pts": 15,
+          "detail": "Reduce regulatory liability following Meta's $9.89B Q3 2026 legal settlement."
+        }
+      ],
+      "capability": {
+        "score": 88,
+        "strengths": [
+          { "area": "distribution", "note": "Global youth/creator graph plus direct Threads onboarding funnel." },
+          { "area": "data", "note": "Rich visual & short-video interaction telemetry for AI recommenders." },
+          { "area": "cash", "note": "Protected by profitable Family of Apps cash generation." }
+        ],
+        "constraints": [
+          { "area": "regulation", "note": "Heightened youth safety oversight after state AG litigation settlement." },
+          { "area": "competition", "note": "TikTok and YouTube Shorts compete intensely for creator exclusivity." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Rolled out next-generation unified AI recommendation architecture across Reels, Feed, and Stories.",
+          "date": "2026-10-21",
+          "source": "Meta Q3 2026 Earnings Call",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Implemented expanded Teen Account safeguards alongside $9.89B state AG litigation settlement.",
+          "date": "2026-10-21",
+          "source": "Meta Q3 2026 Release",
+          "url": "https://investor.atmeta.com/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Increase revenue", "Reduce cost"],
+        "primary_pillar": "Increase revenue",
+        "recommended_gate": "Scale",
+        "connection_summary": "Powers Smarter Advertising volume while AI recommendation routing keeps per-impression compute disciplined."
+      },
+      "data_type": "Illustrative",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "facebook",
+      "product": "Facebook",
+      "short_name": "Facebook",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "Not disclosed (bundled inside Family of Apps Q3 2026 revenue of $64.2B; scored via FoA proxies).",
+      "scores": {
+        "growth": 62,
+        "monetization": 88,
+        "ai_fit": 74,
+        "cost_capital": 85,
+        "competitive": 76
+      },
+      "improvement_upside": 52,
+      "current_state": {
+        "working": "Massive mature advertiser demand, Marketplace commerce, and AI-recommended short video keep Facebook generating dependable cash flow with high capital efficiency.",
+        "not_working": "Product-level financials are not disclosed; younger audience share grows much slower than Instagram and Threads while moderation and compliance burdens stay heavy."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Mature user cadence",
+          "value": "Contributes to 3.64B Family DAP (+3% YoY); slower youth share",
+          "proxy_note": "Standalone Facebook DAU/revenue discontinued; scored via FoA +3% DAP proxy.",
+          "source": "Meta Q3 2026 Earnings Release",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Core Feed & Marketplace ad density",
+          "value": "High mature ARPU anchor inside FoA $63.1B Q3 ad revenue",
+          "source": "Optimora Segment Allocation Model",
+          "date": "2026-10-21",
+          "type": "Illustrative"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "AI public video & Groups discovery",
+          "value": "Shifted Feed toward unconnected AI video and local utility",
+          "source": "Management Commentary",
+          "date": "2026-07-30",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Amortized scale infrastructure",
+          "value": "Mature stack delivers high cash conversion per server dollar",
+          "source": "Optimora Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Local communities & Marketplace moat",
+          "value": "Strong Groups & Marketplace lock-in, legacy social perception",
+          "source": "Market Assessment",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "AI-assisted Marketplace fraud checks & instant listings",
+          "impact_upside_pts": 20,
+          "detail": "Use multimodal AI listing & verified shipping payments to monetize Marketplace peer commerce."
+        },
+        {
+          "title": "Local Groups & SMB Events advertising funnels",
+          "impact_upside_pts": 16,
+          "detail": "Convert high-intent local group discussions into paid hyper-local lead-gen ads."
+        },
+        {
+          "title": "Automated AI content moderation triage",
+          "impact_upside_pts": 16,
+          "detail": "Route routine policy checks through distilled classifiers to cut human review opex."
+        }
+      ],
+      "capability": {
+        "score": 78,
+        "strengths": [
+          { "area": "cash", "note": "Decade-plus ad monetization engine with strong cash margin." },
+          { "area": "distribution", "note": "Unrivaled local utility via Groups, Events, and Marketplace." },
+          { "area": "data", "note": "Deepest historical behavioral & merchant conversion signals." }
+        ],
+        "constraints": [
+          { "area": "competition", "note": "Structural headwind attracting under-25 daily habit relative to TikTok/IG." },
+          { "area": "regulation", "note": "Antitrust, content moderation, and privacy scrutiny globally." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Unified Feed & Video tab ranking on AI interest graphs while shifting standalone Watch surfaces.",
+          "date": "2026-08-12",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/"
+        },
+        {
+          "action": "Embedded Meta AI summaries into community Groups and Marketplace product searches.",
+          "date": "2026-06-25",
+          "source": "Meta AI Blog",
+          "url": "https://ai.meta.com/blog/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Protect cash flow", "Increase revenue"],
+        "primary_pillar": "Protect cash flow",
+        "recommended_gate": "Scale",
+        "connection_summary": "Generates the steady core Operating Cash Flow base that keeps Net FCF resilient during heavy AI buildouts."
+      },
+      "data_type": "Illustrative",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "whatsapp",
+      "product": "WhatsApp",
+      "short_name": "WhatsApp",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "Not disclosed separately; primary driver of FoA 'Other revenue' ($1.1B in Q3 2026, +59% YoY) plus click-to-WhatsApp ads.",
+      "scores": {
+        "growth": 86,
+        "monetization": 68,
+        "ai_fit": 84,
+        "cost_capital": 80,
+        "competitive": 88
+      },
+      "improvement_upside": 76,
+      "current_state": {
+        "working": "Unmatched daily messaging habit worldwide and breakout B2B growth: FoA Other revenue surged +59% YoY to $1.1B in Q3 2026 and over 1M businesses use Meta Business Agents weekly.",
+        "not_working": "Full product P&L is not disclosed; average revenue per user still trails Feed ads by an order of magnitude because Meta avoids intrusive ad clutter inside private chats."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Global messaging scale",
+          "value": "Record messaging throughput during 2026 events; 1M+ businesses on AI agents",
+          "source": "Meta 2026 Operational Updates",
+          "date": "2026-09-30",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "FoA Other Revenue proxy (+59% YoY)",
+          "value": "$1.1B Q3 2026 FoA Other revenue led by WhatsApp paid messaging",
+          "proxy_note": "Exact WhatsApp standalone revenue & click-to-message share not disclosed.",
+          "source": "Meta Q3 2026 Earnings Release",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Automated SMB commerce agents",
+          "value": "Natural hub for conversational customer service & catalog checkout",
+          "source": "Meta Business Messaging Brief",
+          "date": "2026-09-15",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Lightweight messaging + routed AI support",
+          "value": "Encrypted messaging has low media cost; agent inference uses small models",
+          "source": "Optimora Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Default messaging standard outside US/China",
+          "value": "Very high network lock-in across LATAM, India, Europe",
+          "source": "Market Benchmark",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Full-funnel paid Business AI agent subscriptions",
+          "impact_upside_pts": 30,
+          "detail": "Transition 1M+ weekly trial merchants to tiered outcome-based AI sales & support subscriptions."
+        },
+        {
+          "title": "Native in-chat payments & order tracking",
+          "impact_upside_pts": 26,
+          "detail": "Expand Brazil/India merchant payments and catalog checkout across high-GDP markets."
+        },
+        {
+          "title": "Paid Channels promotion & Status monetization",
+          "impact_upside_pts": 20,
+          "detail": "Monetize opt-in brand Channels and Status feeds without touching private end-to-end chats."
+        }
+      ],
+      "capability": {
+        "score": 89,
+        "strengths": [
+          { "area": "distribution", "note": "Ubiquitous SMB & consumer communication rail in growth markets." },
+          { "area": "data", "note": "Strong business catalog & Click-to-WhatsApp ad conversion telemetry." },
+          { "area": "cash", "note": "Backed by FoA capital to subsidize early merchant onboarding." }
+        ],
+        "constraints": [
+          { "area": "execution", "note": "Must scale commerce agents without causing user spam or opt-out fatigue." },
+          { "area": "regulation", "note": "Strict payment licensing and privacy rules across India, EU, and Brazil." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Expanded Meta Business Agents across WhatsApp and Messenger to 1M+ weekly active businesses.",
+          "date": "2026-09-22",
+          "source": "Meta Investor & Business Updates",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Added senior leadership to scale WhatsApp payments, commerce, and paid messaging tiers (+59% YoY segment growth).",
+          "date": "2026-10-21",
+          "source": "Meta Q3 2026 Earnings",
+          "url": "https://investor.atmeta.com/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Increase revenue", "Reduce cost"],
+        "primary_pillar": "Increase revenue",
+        "recommended_gate": "Scale",
+        "connection_summary": "Directly drives Optimora's WhatsApp Business AI revenue stream and relies on small-model routing to keep agent costs below $0.005 per exchange."
+      },
+      "data_type": "Reported",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "messenger",
+      "product": "Messenger",
+      "short_name": "Messenger",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "Not disclosed (bundled inside Family of Apps Q3 2026 revenue of $64.2B; scored via US messaging & business chat proxies).",
+      "scores": {
+        "growth": 48,
+        "monetization": 58,
+        "ai_fit": 66,
+        "cost_capital": 74,
+        "competitive": 54
+      },
+      "improvement_upside": 40,
+      "current_state": {
+        "working": "Remains deeply embedded for North American Facebook Marketplace transactions and Click-to-Messenger SMB lead flows with low incremental infrastructure drag.",
+        "not_working": "Product revenue is not disclosed; consumer growth lags WhatsApp globally and iMessage in the US, leaving Messenger largely dependent on parent app traffic."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Mature US/North America chat usage",
+          "value": "Flat user expansion relative to WhatsApp and Instagram DMs",
+          "proxy_note": "No standalone MAU/revenue disclosed; scored via segment commentary proxy.",
+          "source": "Analyst Segment Proxy",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Click-to-Messenger & Marketplace chats",
+          "value": "Solid SMB lead-gen bridge but smaller paid API scale than WhatsApp",
+          "source": "Optimora Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Meta Business Agents & Meta AI integration",
+          "value": "Shares Meta Business Agent stack rolled out across WhatsApp/Messenger",
+          "source": "Meta Product Update",
+          "date": "2026-09-22",
+          "type": "Reported"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Shared FoA messaging infrastructure",
+          "value": "Low incremental capex thanks to unified FoA messaging backend",
+          "source": "Optimora Illustrative Score",
+          "date": "2026-10-21",
+          "type": "Illustrative"
+        },
+        {
+          "criterion": "competitive",
+          "label": "US iMessage & Discord/Snap pressure",
+          "value": "Secondary social inbox outside core Facebook/Marketplace ties",
+          "source": "Market Assessment",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Unified US Marketplace buyer-seller AI escrow",
+          "impact_upside_pts": 16,
+          "detail": "Embed AI scheduling, scam protection, and instant payment into Marketplace threads."
+        },
+        {
+          "title": "Automated Click-to-Messenger lead qualification",
+          "impact_upside_pts": 14,
+          "detail": "Auto-answer local service inquiries (salons, auto, real estate) inside Messenger."
+        },
+        {
+          "title": "Consolidate code & inference stack with Instagram DM",
+          "impact_upside_pts": 10,
+          "detail": "Eliminate duplicated model-serving pipelines to cut maintenance overhead."
+        }
+      ],
+      "capability": {
+        "score": 68,
+        "strengths": [
+          { "area": "distribution", "note": "Tied into Facebook Marketplace and millions of US Page inboxes." },
+          { "area": "cash", "note": "Low burn because Business Agents share WhatsApp tooling." }
+        ],
+        "constraints": [
+          { "area": "competition", "note": "Apple iMessage lock-in in North America limits consumer mindshare." },
+          { "area": "execution", "note": "Lower strategic priority than WhatsApp or Instagram DMs." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Rolled out unified Meta Business Agents to Messenger business inboxes alongside WhatsApp.",
+          "date": "2026-09-22",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/"
+        },
+        {
+          "action": "Expanded encrypted defaults and Meta AI group-chat utilities inside Messenger.",
+          "date": "2026-06-10",
+          "source": "Messenger Updates",
+          "url": "https://about.fb.com/news/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Reduce cost", "Increase revenue"],
+        "primary_pillar": "Reduce cost",
+        "recommended_gate": "Optimize",
+        "connection_summary": "Needs unified backend consolidation and cheap small-model routing so SMB chat support lifts margin without dedicated capex."
+      },
+      "data_type": "Illustrative",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "threads",
+      "product": "Threads",
+      "short_name": "Threads",
+      "segment": "Family of Apps",
+      "product_revenue_disclosure": "Not disclosed (early ad rollout inside Family of Apps Q3 2026 revenue of $64.2B; scored via MAU scale proxy).",
+      "scores": {
+        "growth": 82,
+        "monetization": 36,
+        "ai_fit": 70,
+        "cost_capital": 68,
+        "competitive": 66
+      },
+      "improvement_upside": 72,
+      "current_state": {
+        "working": "Explosive scaling past 500M monthly active users by mid-2026 driven by tight Instagram graph integration and AI topic feeds.",
+        "not_working": "Product revenue is not disclosed and monetization remains in early ramp-up—far below Feed/Reels ad loads—with ongoing retention competition from X."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "500M+ Monthly Active Users",
+          "value": "Crossed 500M MAUs in mid-2026 (up from 400M in late 2025)",
+          "source": "2026 Platform MAU Disclosures",
+          "date": "2026-07-30",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Early-stage ad rollout",
+          "value": "Minimal contribution to FoA $63.1B Q3 ads during cautious ramp",
+          "proxy_note": "Standalone revenue not disclosed; scored low due to nascent ad load.",
+          "source": "Management Commentary & Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Interest graph & real-time topic ranking",
+          "value": "AI feeds surface breaking topics and niche communities",
+          "source": "Meta Product Commentary",
+          "date": "2026-08-15",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Text-heavy low-bandwidth footprint",
+          "value": "Shares FoA cloud/compute stack at modest incremental capex",
+          "source": "Optimora Illustrative Score",
+          "date": "2026-10-21",
+          "type": "Illustrative"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Real-time conversation share vs X",
+          "value": "Mobile parity around 500M+ MAUs, still building breaking-news habit",
+          "source": "2026 Social Usage Reports",
+          "date": "2026-08-20",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Turn on Advantage+ global ad placements inside Threads",
+          "impact_upside_pts": 34,
+          "detail": "Gradually normalize lightweight image/video ad load using existing Advantage+ advertiser budgets."
+        },
+        {
+          "title": "Real-time live sports, event, and creator topic hubs",
+          "impact_upside_pts": 20,
+          "detail": "Use AI topic clustering to capture breaking news and live-event daily spikes."
+        },
+        {
+          "title": "Subscription & creator sponsorship formats",
+          "impact_upside_pts": 18,
+          "detail": "Introduce native newsletter/creator sponsorship units to boost ARPU without crowding text feeds."
+        }
+      ],
+      "capability": {
+        "score": 84,
+        "strengths": [
+          { "area": "distribution", "note": "Direct Instagram onboarding funnel gives near-zero CAC." },
+          { "area": "cash", "note": "Meta can scale UX safely before turning up ad load." },
+          { "area": "talent", "note": "Shared Advantage+ ad-tech engineering ready to plug in." }
+        ],
+        "constraints": [
+          { "area": "competition", "note": "X retains strong financial/news creator loyalty and real-time cadence." },
+          { "area": "execution", "note": "Raising ad load too fast risks pushing away newly won text users." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Crossed 500M MAUs while progressively expanding automated ad tests across core markets.",
+          "date": "2026-07-29",
+          "source": "Meta Investor Relations",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Launched AI-curated Trending Topics and custom feed filters globally.",
+          "date": "2026-05-14",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Increase revenue"],
+        "primary_pillar": "Increase revenue",
+        "recommended_gate": "Optimize",
+        "connection_summary": "Huge 500M+ user base waiting for disciplined ad monetization uplift before unlocking full Scale capital."
+      },
+      "data_type": "Reported",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "meta-ai",
+      "product": "Meta AI (assistant and app)",
+      "short_name": "Meta AI",
+      "segment": "AI / Models",
+      "product_revenue_disclosure": "Not disclosed (pre-scale direct revenue; compute costs absorbed inside FoA & ~$135B–$145B capex budget).",
+      "scores": {
+        "growth": 90,
+        "monetization": 26,
+        "ai_fit": 95,
+        "cost_capital": 34,
+        "competitive": 72
+      },
+      "improvement_upside": 88,
+      "current_state": {
+        "working": "Reached ~1.2B monthly active users in early 2026 across WhatsApp, Instagram, Facebook, Messenger, and the standalone app/Muse agent—one of the largest consumer AI footprints globally.",
+        "not_working": "Product revenue is not disclosed and near-zero directly, while serving billions of generative prompts inflates inference compute demand and pressures free cash flow."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "1.2B Monthly Active Users",
+          "value": "Scaled to ~1.2B MAUs in early 2026 via FoA + standalone app & Muse agent",
+          "source": "2026 Adoption Disclosures",
+          "date": "2026-05-01",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Early pre-monetization phase",
+          "value": "Not disclosed; negligible direct subscription/sponsored query revenue yet",
+          "proxy_note": "Scored low until sponsored recommendations or Premium AI tiers scale.",
+          "source": "Optimora Analyst Assessment",
+          "date": "2026-10-21",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Core consumer AI interface across all surfaces",
+          "value": "95/100 strategic centerpiece connecting FoA, Muse, and smart glasses",
+          "source": "Meta 2026 Strategy Commentary",
+          "date": "2026-10-21",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "High inference burn without direct payback",
+          "value": "Driving major GPU demand; management targeting >10x compute cost cut",
+          "source": "Management Commentary",
+          "date": "2026-09-20",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Distribution edge vs standalone rivals",
+          "value": "Distribution leads ChatGPT/Gemini inside chat, lags slightly on paid coding/enterprise",
+          "source": "Market Benchmark",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Deploy tiered small-model routing on routine prompts",
+          "impact_upside_pts": 34,
+          "detail": "Send 60–75% of lightweight chat/summary queries to cheap small models to slash per-1k task costs without quality loss."
+        },
+        {
+          "title": "Monetize high-intent commercial queries & Premium AI",
+          "impact_upside_pts": 30,
+          "detail": "Link shopping & travel prompts to merchant affiliates/Advantage+ plus paid Premium AI workspaces."
+        },
+        {
+          "title": "Deep personal context across Glasses & WhatsApp",
+          "impact_upside_pts": 24,
+          "detail": "Improve daily retention by turning Meta AI/Muse into a persistent opt-in memory assistant."
+        }
+      ],
+      "capability": {
+        "score": 91,
+        "strengths": [
+          { "area": "distribution", "note": "Instant zero-CAC reach to 3.64B daily users inside existing apps." },
+          { "area": "infrastructure", "note": "Dedicated multi-gigawatt clusters and MTIA inference rollout." },
+          { "area": "talent", "note": "Consolidated Meta Superintelligence Labs & Llama teams." }
+        ],
+        "constraints": [
+          { "area": "cost", "note": "Serving 1.2B+ free users requires aggressive per-query cost reduction." },
+          { "area": "competition", "note": "OpenAI ChatGPT and Google Gemini compete fiercely for daily pro habits." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Prioritized operational scaling of Muse agent & Meta AI to cut unit compute costs by over 10x.",
+          "date": "2026-09-20",
+          "source": "Meta Leadership Commentary",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Expanded standalone Meta AI app alongside native search/chat triggers across FoA and Ray-Ban glasses.",
+          "date": "2026-04-29",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Reduce cost", "Increase revenue"],
+        "primary_pillar": "Reduce cost",
+        "recommended_gate": "Optimize",
+        "connection_summary": "The poster child for Optimora's Workload Router & Premium AI stream: routing 60%+ routine traffic and monetizing commercial intent flips unit burn into positive payback."
+      },
+      "data_type": "Estimate",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "llama-models",
+      "product": "Llama and open models",
+      "short_name": "Llama Models",
+      "segment": "AI / Models",
+      "product_revenue_disclosure": "Not disclosed (open-weight ecosystem investment; generates zero direct license revenue, value flows via internal FoA & cloud partner hosting).",
+      "scores": {
+        "growth": 84,
+        "monetization": 22,
+        "ai_fit": 92,
+        "cost_capital": 42,
+        "competitive": 78
+      },
+      "improvement_upside": 68,
+      "current_state": {
+        "working": "Surpassed 1.2B+ cumulative downloads, cementing Llama as the Western open-weight developer standard and powering Meta's own internal routing, ad ranking, and assistant products.",
+        "not_working": "Generates zero disclosed direct product revenue while frontier training runs absorb billions in GPU cluster capital and closed frontier rivals iterate rapidly."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "1.2B+ cumulative downloads",
+          "value": "Crossed 1.2B+ cumulative downloads across cloud & developer ecosystems",
+          "source": "Meta Llama Ecosystem Metrics",
+          "date": "2025-07-01",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Open-weight model economics",
+          "value": "Not disclosed; indirect monetization via internal FoA & partner revenue shares",
+          "source": "Optimora Analyst View",
+          "date": "2026-10-21",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Foundation engine for Meta products",
+          "value": "Drives Meta AI, Business Agents, and distilled small routing tiers",
+          "source": "Meta Superintelligence Labs Overview",
+          "date": "2026-09-30",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Frontier training cluster intensity",
+          "value": "Multi-billion training capex offset partly by distilling tiny fast variants",
+          "source": "Optimora Estimate",
+          "date": "2026-10-21",
+          "type": "Estimate"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Open-weights standard vs DeepSeek/Qwen/OpenAI",
+          "value": "Top Western open ecosystem, pressured by fast Chinese & proprietary releases",
+          "source": "Benchmark Summary",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Distill ultra-cheap 8B/small router models for >85% pass rate",
+          "impact_upside_pts": 28,
+          "detail": "Push small-model accuracy high enough to avoid costly escalation retries on frontier tiers."
+        },
+        {
+          "title": "Enterprise managed SLA & cloud API revenue sharing",
+          "impact_upside_pts": 22,
+          "detail": "Expand hosted enterprise governance & fine-tuning revenue shares with hyperscaler partners."
+        },
+        {
+          "title": "Standardize edge multimodal weights for wearables",
+          "impact_upside_pts": 18,
+          "detail": "Run compact vision/voice models locally on Ray-Ban glasses to lower cloud inference dependency."
+        }
+      ],
+      "capability": {
+        "score": 86,
+        "strengths": [
+          { "area": "talent", "note": "Meta Superintelligence Labs open-research brand attracts top scientists." },
+          { "area": "infrastructure", "note": "Massive multi-year training cluster roadmap up to $145B total capex." },
+          { "area": "distribution", "note": "Hosted across AWS, Azure, Google Cloud, and edge ecosystems." }
+        ],
+        "constraints": [
+          { "area": "cost", "note": "Frontier pre-training costs continue rising exponentially." },
+          { "area": "competition", "note": "Open rivals (Qwen, DeepSeek, Mistral) and proprietary leaders move weekly." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Unified foundational research under Meta Superintelligence Labs to feed ad systems, Muse, and distilled models.",
+          "date": "2026-07-29",
+          "source": "Meta Investor Relations",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Expanded partner distribution & quantized open weights optimized for edge and MTIA execution.",
+          "date": "2026-05-20",
+          "source": "Meta AI",
+          "url": "https://ai.meta.com/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Reduce cost", "Increase revenue"],
+        "primary_pillar": "Reduce cost",
+        "recommended_gate": "Optimize",
+        "connection_summary": "Provides the small-model router models that prevent False Economy and feed Premium AI / enterprise SLA monetization."
+      },
+      "data_type": "Estimate",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "reality-labs",
+      "product": "Ray-Ban Meta glasses & Meta Quest (Reality Labs)",
+      "short_name": "Reality Labs & Glasses",
+      "segment": "Reality Labs",
+      "product_revenue_disclosure": "Segment disclosed: $443M Q3 2026 revenue (-6% YoY) and -$4.13B Q3 2026 operating loss (glasses vs Quest split not disclosed).",
+      "scores": {
+        "growth": 54,
+        "monetization": 30,
+        "ai_fit": 78,
+        "cost_capital": 18,
+        "competitive": 62
+      },
+      "improvement_upside": 82,
+      "current_state": {
+        "working": "Ray-Ban Meta & Oakley smart glasses are a clear breakout hit—surpassing 7M units in 2025 alone and 10M+ cumulative—creating Meta's first always-on hardware surface for Meta AI.",
+        "not_working": "Softer Quest VR headset sales left Reality Labs Q3 2026 revenue down 6% YoY at $443M against a massive -$4.13B quarterly operating loss (~$16B+ annualized cash drag)."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Bifurcated glasses surge vs Quest softness",
+          "value": "Smart glasses >7M units in 2025 (10M+ cumulative); RL rev -6% YoY",
+          "source": "EssilorLuxottica & Meta Q3 2026",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Reality Labs segment revenue",
+          "value": "$443M revenue in Q3 2026 (<1% of Meta total revenue)",
+          "source": "Meta Q3 2026 Earnings Release",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Hands-free multimodal AI hardware surface",
+          "value": "Smart glasses & display prototypes anchor post-phone Meta AI interaction",
+          "source": "Meta Connect 2026",
+          "date": "2026-09-25",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Heavy Reality Labs operating loss",
+          "value": "-$4.13B operating loss in Q3 2026 ($9.3x revenue)",
+          "source": "Meta Q3 2026 Segment Financials",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Leads AI eyewear, Niche VR",
+          "value": "Dominant in consumer smart glasses; VR mass adoption remains slow",
+          "source": "Counterpoint & Analyst View",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Reallocate R&D from slow VR toward AI glasses scale",
+          "impact_upside_pts": 34,
+          "detail": "Pace Horizon/VR spend to narrow the -$4.13B quarterly loss while doubling down on profitable smart eyewear."
+        },
+        {
+          "title": "Bundle recurring AI assistant & cloud storage tiers",
+          "impact_upside_pts": 26,
+          "detail": "Attach optional Premium AI voice/translation or camera memory subscriptions to smart glasses."
+        },
+        {
+          "title": "Partner with eyewear & chip OEMs for shared BOM cost",
+          "impact_upside_pts": 22,
+          "detail": "Share manufacturing & optics capital via EssilorLuxottica and partner/lease supply agreements."
+        }
+      ],
+      "capability": {
+        "score": 66,
+        "strengths": [
+          { "area": "distribution", "note": "EssilorLuxottica Ray-Ban & Oakley global retail footprint." },
+          { "area": "cash", "note": "FoA cash flow funds multi-year hardware iteration." },
+          { "area": "talent", "note": "Deepest AR optics, low-power audio, and spatial compute R&D bench." }
+        ],
+        "constraints": [
+          { "area": "cost", "note": "-$4.13B quarterly deficit draws sharp investor scrutiny amid high AI capex." },
+          { "area": "execution", "note": "Micro-displays, battery life, and thin-form thermals remain hard engineering problems." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Showcased display-enabled AI glasses and Oakley sports variants at Meta Connect 2026 after >10M cumulative sales.",
+          "date": "2026-09-25",
+          "source": "Meta Connect / Newsroom",
+          "url": "https://www.meta.com/"
+        },
+        {
+          "action": "Reported Q3 2026 Reality Labs revenue of $443M and -$4.13B loss while tightening long-horizon expense pacing.",
+          "date": "2026-10-21",
+          "source": "Meta Q3 2026 Earnings",
+          "url": "https://investor.atmeta.com/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Protect cash flow", "Increase revenue"],
+        "primary_pillar": "Protect cash flow",
+        "recommended_gate": "Partner/Lease",
+        "connection_summary": "Classic Partner/Lease or Pause discipline candidate: smart eyewear grows fast via retail partners, while high-burn VR hurdles require strict stage gates."
+      },
+      "data_type": "Reported",
+      "as_of": "October 21, 2026"
+    },
+    {
+      "id": "ai-infrastructure",
+      "product": "AI infrastructure (data centres & custom chips)",
+      "short_name": "AI Infrastructure",
+      "segment": "Infrastructure",
+      "product_revenue_disclosure": "Not disclosed as standalone revenue; cost center with $135B–$145B FY2026 capex guidance ($34.91B in Q3 2026).",
+      "scores": {
+        "growth": 88,
+        "monetization": 44,
+        "ai_fit": 96,
+        "cost_capital": 24,
+        "competitive": 82
+      },
+      "improvement_upside": 84,
+      "current_state": {
+        "working": "Multi-gigawatt training clusters and custom MTIA silicon give Meta sovereign compute scale for Advantage+, Reels, and Muse without relying purely on external cloud markups.",
+        "not_working": "Full-year 2026 capex surged to $135B–$145B ($34.91B in Q3 alone), swinging Q3 2026 free cash flow to -$2.12B and driving multi-year depreciation risk if utilization slips."
+      },
+      "evidence": [
+        {
+          "criterion": "growth",
+          "label": "Compute fleet expansion rate",
+          "value": "Q3 2026 capex $34.91B (up from $31.08B Q2); FY26 guide $135B–$145B",
+          "source": "Meta Q2 & Q3 2026 Earnings Releases",
+          "date": "2026-10-21",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "monetization",
+          "label": "Internal enablement (no direct IaaS sales)",
+          "value": "Not disclosed; recovers cost indirectly via Advantage+ and FoA uplift",
+          "source": "Optimora Financial Mapping",
+          "date": "2026-10-21",
+          "type": "Analyst view"
+        },
+        {
+          "criterion": "ai_fit",
+          "label": "Foundational backbone of all AI products",
+          "value": "Powers Advantage+, Reels, Llama, and Muse training & inference",
+          "source": "Management Commentary",
+          "date": "2026-10-21",
+          "type": "Guidance"
+        },
+        {
+          "criterion": "cost_capital",
+          "label": "Severe near-term FCF compression",
+          "value": "Heavy capex & legal charges pulled Q3 2026 FCF to -$2.12B",
+          "source": "Meta Q3 2026 Cash Flow Data",
+          "date": "2026-10-21",
+          "type": "Reported"
+        },
+        {
+          "criterion": "competitive",
+          "label": "Top-tier hyperscale fleet + custom MTIA chips",
+          "value": "Comparable raw scale to Google/Microsoft/xAI with custom MTIA leverage",
+          "source": "Infrastructure Benchmark",
+          "date": "2026-09-30",
+          "type": "Analyst view"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "Push cluster utilization gains by +3–5% via elastic scheduling",
+          "impact_upside_pts": 32,
+          "detail": "Run background training/eval jobs on off-peak inference GPUs to unlock $4B–$7B headroom."
+        },
+        {
+          "title": "Accelerate custom MTIA silicon migration",
+          "impact_upside_pts": 28,
+          "detail": "Shift mature recommendation & small-model inference onto MTIA to cut total cost per task."
+        },
+        {
+          "title": "Phase data-center shell capex via build-to-suit leases",
+          "impact_upside_pts": 24,
+          "detail": "Defer 6.5-year payback shell/power spending into Partner/Lease structures until GPU ROI passes hurdles."
+        }
+      ],
+      "capability": {
+        "score": 85,
+        "strengths": [
+          { "area": "infrastructure", "note": "Custom MTIA chip roadmap, multi-GW land/power contracts, OCP hardware design." },
+          { "area": "cash", "note": "$64.6B quarterly revenue base supports investment-grade project financing." },
+          { "area": "talent", "note": "Deep systems engineering across distributed training & cluster scheduling." }
+        ],
+        "constraints": [
+          { "area": "cost", "note": "$135B–$145B capex leaves thin FCF cushion (Q3 -$2.12B) if ad growth slows." },
+          { "area": "execution", "note": "Grid power interconnection delays and 4–6 year server depreciation drag." }
+        ]
+      },
+      "current_actions": [
+        {
+          "action": "Raised FY2026 capex guidance to $135B–$145B (spending $34.91B in Q3 2026) to build multi-GW AI clusters.",
+          "date": "2026-10-21",
+          "source": "Meta Q3 2026 Earnings Release",
+          "url": "https://investor.atmeta.com/"
+        },
+        {
+          "action": "Continued scaling custom MTIA inference & training accelerators across production data centers.",
+          "date": "2026-08-28",
+          "source": "Engineering at Meta",
+          "url": "https://engineering.fb.com/"
+        }
+      ],
+      "model_link": {
+        "pillars": ["Reduce cost", "Protect cash flow"],
+        "primary_pillar": "Protect cash flow",
+        "recommended_gate": "Partner/Lease",
+        "connection_summary": "The core focus of Meta Optimora: improving GPU utilization, MTIA/router efficiency, and build-to-suit shell phasing creates 5–8% cash headroom on this $135B–$145B capex base."
+      },
+      "data_type": "Guidance",
+      "as_of": "October 21, 2026"
+    }
+  ],
+  "sources_list": [
+    {
+      "name": "Meta Reports Third Quarter 2026 Results (Q3 2026 Revenue $64.60B, FoA $64.2B, RL $443M / -$4.13B, DAP 3.64B, CapEx $34.91B, FY26 Guidance $135B–$145B)",
+      "date": "2026-10-21",
+      "type": "Reported",
+      "url": "https://investor.atmeta.com/"
+    },
+    {
+      "name": "Meta Q2 2026 Results & Mid-2026 Operational Disclosures ($31.08B Q2 CapEx, 3.60B DAP, Advantage+ $75B run rate, Threads >500M MAU)",
+      "date": "2026-07-29",
+      "type": "Reported",
+      "url": "https://investor.atmeta.com/"
+    },
+    {
+      "name": "Meta Connect 2026 & EssilorLuxottica Wearables Updates (>7M units in 2025, 10M+ cumulative smart glasses, display prototypes)",
+      "date": "2026-09-25",
+      "type": "Guidance",
+      "url": "https://about.fb.com/news/"
+    },
+    {
+      "name": "Meta AI, Business Agents & Llama Ecosystem Milestones (~1.2B Meta AI MAUs, 1M+ Business Agent merchants, 1.2B+ Llama downloads)",
+      "date": "2026-09-22",
+      "type": "Reported",
+      "url": "https://ai.meta.com/"
+    },
+    {
+      "name": "Optimora Independent Proxy & Weighting Framework (Product-level revenue/profit breakdown & illustrative weighting calibration)",
+      "date": "2026-10-21",
+      "type": "Illustrative",
+      "url": "#/about"
+    }
+  ]
+}

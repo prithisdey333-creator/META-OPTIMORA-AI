@@ -1,0 +1,4299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Optimora — AI Infrastructure &amp; Financial Optimization</title>
+  <meta name="description" content="Meta Optimora is a concept platform that connects AI infrastructure optimization with financial decision-making to protect margins and free cash flow.">
+  <meta property="og:title" content="Meta Optimora — Scale AI without scaling the risk">
+  <meta property="og:description" content="How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FAFAF7">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 32 32&#39;%3E%3Ccircle cx=&#39;16&#39; cy=&#39;16&#39; r=&#39;14&#39; fill=&#39;%23FAFAF7&#39; stroke=&#39;%230B5FFF&#39; stroke-width=&#39;2.5&#39;/%3E%3Crect x=&#39;9&#39; y=&#39;17&#39; width=&#39;3.5&#39; height=&#39;6&#39; rx=&#39;1&#39; fill=&#39;%230B5FFF&#39;/%3E%3Crect x=&#39;14.25&#39; y=&#39;13&#39; width=&#39;3.5&#39; height=&#39;10&#39; rx=&#39;1&#39; fill=&#39;%230B5FFF&#39;/%3E%3Crect x=&#39;19.5&#39; y=&#39;9&#39; width=&#39;3.5&#39; height=&#39;14&#39; rx=&#39;1&#39; fill=&#39;%230B5FFF&#39;/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('optimora-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+      } catch (e) {}
+      var resolved = mode;
+      if (mode === 'system') {
+        try {
+          resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          resolved = 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.setAttribute('data-theme-mode', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style data-stitch-original-href="46c48aa5ca390233===css/tokens.css">/* Meta Optimora — Design System Tokens
+ * Editorial fintech palette: light default, dark override via [data-theme="dark"]
+ */
+
+:root {
+  /* Core colors (light) */
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F1F1EC;
+  --text: #14181F;
+  --text-muted: #5B6472;
+  --border: #DCDCD4;
+
+  --accent: #0B5FFF;
+  --on-accent: #FFFFFF;
+  --accent-soft: #EBF2FF;
+
+  --positive: #0E8F5A;
+  --positive-soft: #E8F6EF;
+  --warning: #B7791F;
+  --warning-soft: #FDF5E6;
+  --negative: #C43D3D;
+  --negative-soft: #FCECEC;
+
+  /* Translucent header surface */
+  --header-bg: rgba(250, 250, 247, 0.88);
+  --menu-shadow: 0 12px 32px rgba(20, 24, 31, 0.12);
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.75rem, 4.5vw, 4.5rem);      /* 44–72 px */
+  --text-section: clamp(1.875rem, 3vw, 2.75rem);   /* 30–44 px */
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);        /* 20–24 px */
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);      /* 16–18 px */
+  --text-small: 0.875rem;                          /* 14 px */
+  --text-label: 0.75rem;                           /* 12 px */
+
+  /* 8 px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  /* Layout & shape */
+  --max-width: 1200px;
+  --gutter: 16px;
+  --header-height: 64px;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+[data-theme="dark"] {
+  --bg: #0E1116;
+  --surface: #161B22;
+  --surface-2: #1E242C;
+  --text: #ECEFF3;
+  --text-muted: #9AA4B2;
+  --border: #2B323C;
+
+  --accent: #5B9BFF;
+  --on-accent: #0E1116;
+  --accent-soft: #172742;
+
+  --positive: #3DD598;
+  --positive-soft: #122B22;
+  --warning: #F2B84B;
+  --warning-soft: #2E2311;
+  --negative: #FF7A7A;
+  --negative-soft: #33191B;
+
+  --header-bg: rgba(14, 17, 22, 0.88);
+  --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+</style>
+  <style data-stitch-original-href="9986e6c304a2dad0===css/base.css">/* Meta Optimora — Base Styles, Typography & 12-Column Grid */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip to content */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-3);
+  z-index: 200;
+  padding: 12px 16px;
+  min-height: 44px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-input);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Typography */
+h1, h2, h3, .serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--space-3) 0;
+}
+
+h1 {
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1:focus {
+  outline: none;
+}
+
+h2 {
+  font-size: var(--text-section);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+p {
+  margin: 0 0 var(--space-3) 0;
+  max-width: 68ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout containers & 12-column grid */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+@media (min-width: 880px) {
+  .section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+.section--surface {
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-12 > * {
+  min-width: 0;
+}
+
+.col-12 { grid-column: span 12; }
+.col-6 { grid-column: span 12; }
+.col-4 { grid-column: span 12; }
+.col-3 { grid-column: span 12; }
+.col-5 { grid-column: span 12; }
+.col-7 { grid-column: span 12; }
+.col-8 { grid-column: span 12; }
+
+@media (min-width: 720px) {
+  .col-6 { grid-column: span 6; }
+  .col-3 { grid-column: span 6; }
+  .col-4 { grid-column: span 6; }
+}
+
+@media (min-width: 960px) {
+  .col-3 { grid-column: span 3; }
+  .col-4 { grid-column: span 4; }
+  .col-5 { grid-column: span 5; }
+  .col-7 { grid-column: span 7; }
+  .col-8 { grid-column: span 8; }
+}
+
+/* Section header */
+.section-head {
+  margin-bottom: var(--space-5);
+  max-width: 68ch;
+}
+
+.section-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  max-width: none;
+}
+
+/* Section divider with label */
+.band-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.band-divider::before,
+.band-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.band-divider__label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Scroll-in reveal (respects reduced motion, never hides below-the-fold content) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: transform 220ms var(--ease-out);
+  }
+  .reveal.is-visible {
+    transform: translateY(0);
+  }
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+  <style data-stitch-original-href="807b23bdab37063f===css/components.css">/* Meta Optimora — UI Components */
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  min-height: 44px;
+  padding: 4px 0;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.header-actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobile-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 880px) {
+  .desktop-nav,
+  .header-actions {
+    display: flex;
+  }
+  .mobile-controls {
+    display: none;
+  }
+}
+
+/* Mobile drawer */
+.mobile-panel {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 95;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--menu-shadow);
+  padding: var(--space-3) var(--gutter) var(--space-4);
+}
+
+.mobile-panel[hidden] {
+  display: none;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mobile-nav-link[aria-current="page"] {
+  background-color: var(--surface-2);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+.mobile-panel-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  gap: 2px;
+}
+
+.theme-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0 10px;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.theme-btn:hover {
+  color: var(--text);
+}
+
+.theme-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-input);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  filter: brightness(0.94);
+}
+
+.btn--secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--secondary:hover {
+  background-color: var(--surface-2);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--ghost:hover {
+  background-color: var(--surface-2);
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.8125rem;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Cards */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.card--spacious {
+  padding: var(--space-5);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Tags & Status Pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pill--positive {
+  background-color: var(--positive-soft);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+.pill--warning {
+  background-color: var(--warning-soft);
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.pill--negative {
+  background-color: var(--negative-soft);
+  color: var(--negative);
+  border-color: var(--negative);
+}
+
+.pill--accent {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Stat tiles */
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-1);
+}
+
+.stat-value--accent {
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* Sliders & Controls */
+.control-group {
+  margin-bottom: var(--space-3);
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+}
+
+.control-label {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.control-value {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.range-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}
+
+/* Gauge */
+.gauge {
+  margin-top: var(--space-3);
+}
+
+.gauge-track {
+  position: relative;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: visible;
+}
+
+.gauge-target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--positive-soft);
+  border-left: 1px dashed var(--positive);
+  border-right: 1px dashed var(--positive);
+}
+
+.gauge-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  opacity: 0.25;
+}
+
+.gauge-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform: translateX(-50%);
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stacked cost / capital bars */
+.stacked-bar-row {
+  margin-bottom: var(--space-3);
+}
+
+.stacked-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-small);
+  margin-bottom: 6px;
+}
+
+.stacked-bar {
+  display: flex;
+  height: 28px;
+  width: 100%;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+}
+
+.bar-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.bar-seg--large {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.bar-seg--small {
+  background-color: var(--positive-soft);
+  color: var(--positive);
+  border-right: 1px solid var(--border);
+}
+
+.bar-seg--escalation {
+  background-color: var(--warning-soft);
+  color: var(--warning);
+}
+
+.bar-seg--scale {
+  background-color: var(--positive-soft);
+  color: var(--positive);
+  border-right: 1px solid var(--border);
+}
+
+.bar-seg--optimize {
+  background-color: var(--warning-soft);
+  color: var(--warning);
+  border-right: 1px solid var(--border);
+}
+
+.bar-seg--partner {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-right: 1px solid var(--border);
+}
+
+.bar-seg--pause {
+  background-color: var(--negative-soft);
+  color: var(--negative);
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+/* Alert banners */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border);
+  font-size: var(--text-small);
+  font-weight: 500;
+  margin-top: var(--space-3);
+}
+
+.banner--negative {
+  background-color: var(--negative-soft);
+  border-color: var(--negative);
+  color: var(--negative);
+}
+
+.banner--warning {
+  background-color: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.banner--positive {
+  background-color: var(--positive-soft);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-small);
+}
+
+thead th {
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Hero visual */
+.hero-diagram-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.hero-counter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-flow-line {
+    stroke-dasharray: 6 4;
+    animation: heroFlow 2.4s linear infinite;
+  }
+  @keyframes heroFlow {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+}
+
+/* Vision band */
+.vision-band {
+  text-align: center;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.vision-quote {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.15;
+  max-width: 24ch;
+  margin: 0 auto var(--space-4);
+  color: var(--text);
+}
+
+/* Scorecard verdict bar */
+.verdict-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Preset bar */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-5);
+}
+
+/* Pillar list */
+.pillar-list {
+  margin: var(--space-3) 0 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+}
+
+.pillar-list li {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-5);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-grid > * {
+  min-width: 0;
+}
+
+.footer-col-brand { grid-column: span 12; }
+.footer-col-nav { grid-column: span 12; }
+.footer-col-disclaimer { grid-column: span 12; }
+
+@media (min-width: 720px) {
+  .footer-col-brand { grid-column: span 4; }
+  .footer-col-nav { grid-column: span 3; }
+  .footer-col-disclaimer { grid-column: span 5; }
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: var(--text-small);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* Responsive table adjustments for 360px phones */
+@media (max-width: 639px) {
+  thead th,
+  tbody td {
+    padding: 10px 12px;
+  }
+}
+
+/* Board presentation deck & export view */
+.deck-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.tab-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deck-slide {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 880px) {
+  .deck-slide {
+    padding: var(--space-6);
+    min-height: 440px;
+  }
+}
+
+.deck-slide[hidden] {
+  display: none;
+}
+
+.deck-slide-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.deck-slide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.copy-feedback {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--positive);
+}
+
+/* Sticky mini dashboard */
+.sticky-mini-dash {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 90;
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+.mini-dash-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.mini-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.mini-kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+
+.mini-kpi__label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.mini-kpi__val {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-kpi__val--accent {
+  color: var(--accent);
+}
+
+.mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .mini-btn {
+    min-height: 44px;
+  }
+}
+
+/* Compare scenarios drawer */
+.compare-drawer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: var(--space-3) 0;
+  margin-top: 8px;
+}
+
+.compare-drawer[hidden] {
+  display: none;
+}
+
+.compare-select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* Hero KPI strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 639px) {
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-strip-item {
+  min-width: 0;
+}
+
+/* Guided demo */
+.step-progress {
+  height: 6px;
+  width: 100%;
+  background-color: var(--surface-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+
+.step-progress__fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 200ms var(--ease-out);
+}
+
+.step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+}
+
+/* Tooltips */
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: help;
+  padding: 0;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: min(260px, 75vw);
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-shadow: var(--menu-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.tooltip-btn:hover + .tooltip-bubble,
+.tooltip-btn:focus-visible + .tooltip-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9-block Business Model Canvas */
+.bmc-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.bmc-block {
+  grid-column: span 12;
+  text-align: left;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 720px) {
+  .bmc-block {
+    grid-column: span 4;
+  }
+}
+
+.bmc-block:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-2);
+}
+
+.bmc-block[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.bmc-block__title {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 4px 0;
+}
+
+.bmc-block__summary {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* 4-column Draggable Capital Gate Board */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 959px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kanban-col {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.kanban-col.is-drag-over {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.kanban-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.kanban-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  padding: 12px;
+  cursor: grab;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.kanban-card:hover {
+  border-color: var(--accent);
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#/" aria-label="Optimora Home">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" stroke="var(--accent)" stroke-width="2"></circle>
+          <rect x="9" y="17" width="3.5" height="6.5" rx="1" fill="var(--text)"></rect>
+          <rect x="14.25" y="13" width="3.5" height="10.5" rx="1" fill="var(--text)"></rect>
+          <rect x="19.5" y="9" width="3.5" height="14.5" rx="1" fill="var(--accent)"></rect>
+        </svg>
+        <span class="brand-wordmark">Optimora</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="nav-link" href="#/platform" data-route-link>Platform</a>
+        <a class="nav-link" href="#/how-it-works" data-route-link>How it works</a>
+        <a class="nav-link" href="#/model" data-route-link>Model</a>
+        <a class="nav-link" href="#/export" data-route-link>Board export</a>
+        <a class="nav-link" href="#/about" data-route-link>About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">System</button>
+          <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Dark</button>
+        </div>
+        <a class="btn btn--primary btn--sm" href="#/model">Open the model</a>
+      </div>
+
+      <div class="mobile-controls">
+        <button type="button" id="mobile-menu-toggle" class="btn btn--secondary btn--sm" aria-expanded="false" aria-controls="mobile-menu">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sticky-mini-dash" class="sticky-mini-dash" aria-label="Live executive KPI bar"></div>
+
+  <div id="mobile-menu" class="mobile-panel" hidden>
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a class="mobile-nav-link" href="#/" data-route-link>Home</a>
+      <a class="mobile-nav-link" href="#/platform" data-route-link>Platform</a>
+      <a class="mobile-nav-link" href="#/how-it-works" data-route-link>How it works</a>
+      <a class="mobile-nav-link" href="#/model" data-route-link>Model</a>
+      <a class="mobile-nav-link" href="#/about" data-route-link>About</a>
+    </nav>
+    <div class="mobile-panel-footer">
+      <div class="theme-toggle" role="group" aria-label="Color theme mobile" style="align-self:flex-start">
+        <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">System</button>
+        <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Light</button>
+        <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Dark</button>
+      </div>
+      <a class="btn btn--primary" href="#/model">Open the model</a>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">AI infrastructure &amp; financial optimization</span>
+        <h1>Scale AI without scaling the risk.</h1>
+        <p class="lead">How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <a class="brand-link" href="#/" aria-label="Optimora Home">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="13.5" stroke="var(--accent)" stroke-width="2"></circle>
+              <rect x="9" y="17" width="3.5" height="6.5" rx="1" fill="var(--text)"></rect>
+              <rect x="14.25" y="13" width="3.5" height="10.5" rx="1" fill="var(--text)"></rect>
+              <rect x="19.5" y="9" width="3.5" height="14.5" rx="1" fill="var(--accent)"></rect>
+            </svg>
+            <span class="brand-wordmark">Optimora</span>
+          </a>
+          <p class="muted" style="margin-top:12px;font-size:0.875rem">How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?</p>
+        </div>
+
+        <div class="footer-col-nav">
+          <span class="eyebrow">Navigation</span>
+          <ul class="footer-links">
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/platform">Platform</a></li>
+            <li><a href="#/how-it-works">How it works</a></li>
+            <li><a href="#/model">Model</a></li>
+            <li><a href="#/export">Board export</a></li>
+            <li><a href="#/about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-disclaimer">
+          <span class="eyebrow">Disclaimer</span>
+          <p class="muted" style="font-size:0.875rem">Meta Optimora is an independent concept prototype, not an official Meta product. All figures other than the stated $135 billion investment are illustrative.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Prepared by [Team name] · 2026</span>
+        <a id="back-to-top" href="#main-content">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer data-stitch-original-src="0e82d5e0e645d6c6===js/calc.js">/* Meta Optimora — Pure Financial & Infrastructure Calculation Engine
+ * No DOM access. Every function is pure and deterministic.
+ */
+(function (root) {
+  'use strict';
+
+  var THIN_SPACE = '\u2009';
+
+  function clamp(value, min, max, fallback) {
+    var num = Number(value);
+    if (!Number.isFinite(num)) {
+      return fallback;
+    }
+    if (num < min) return min;
+    if (num > max) return max;
+    return num;
+  }
+
+  function formatBillions(value, decimals) {
+    var d = typeof decimals === 'number' ? decimals : 1;
+    var num = Number.isFinite(Number(value)) ? Number(value) : 0;
+    var sign = num < 0 ? '-' : '';
+    return sign + '$' + Math.abs(num).toFixed(d) + THIN_SPACE + 'B';
+  }
+
+  function formatDollars(value, decimals) {
+    var d = typeof decimals === 'number' ? decimals : 2;
+    var num = Number.isFinite(Number(value)) ? Number(value) : 0;
+    var sign = num < 0 ? '-' : '';
+    return sign + '$' + Math.abs(num).toFixed(d);
+  }
+
+  function formatPct(value, decimals) {
+    var d = typeof decimals === 'number' ? decimals : 1;
+    var num = Number.isFinite(Number(value)) ? Number(value) : 0;
+    return num.toFixed(d) + THIN_SPACE + '%';
+  }
+
+  function formatYears(value) {
+    var num = Number.isFinite(Number(value)) ? Number(value) : 0;
+    return num.toFixed(1) + THIN_SPACE + 'yrs';
+  }
+
+  /**
+   * Module 1: Cash headroom
+   */
+  function calcHeadroom(input) {
+    var src = input || {};
+    var capexBase = clamp(src.capexBase, 135, 145, 140);
+    var utilization = clamp(src.utilization, 0, 10, 3);
+    var routing = clamp(src.routing, 0, 4, 1.5);
+    var timing = clamp(src.timing, 0, 4, 1.5);
+
+    var headroomPct = utilization + routing + timing;
+    var headroomUSD = (capexBase * headroomPct) / 100;
+    var band =
+      headroomPct < 5
+        ? 'Below range'
+        : headroomPct <= 8
+          ? 'Within 5\u20138% range'
+          : 'Above range';
+
+    return {
+      capexBase: capexBase,
+      utilization: utilization,
+      routing: routing,
+      timing: timing,
+      headroomPct: headroomPct,
+      headroomUSD: headroomUSD,
+      band: band
+    };
+  }
+
+  /**
+   * Module 2: Workload router
+   */
+  function calcRouter(input) {
+    var src = input || {};
+    var sharePct = clamp(src.sharePct, 0, 100, 60);
+    var passRatePct = clamp(src.passRatePct, 10, 100, 85);
+    var costLarge = clamp(src.costLarge, 0.001, 0.1, 0.02);
+    var costSmall = clamp(src.costSmall, 0.0002, 0.05, 0.004);
+
+    var share = sharePct / 100;
+    var passRate = passRatePct / 100;
+
+    var baselinePer1k = 1000 * costLarge;
+    var largeDirectPer1k = 1000 * (1 - share) * costLarge;
+    var smallTierPer1k = 1000 * share * costSmall;
+    var escalationPer1k = 1000 * share * (1 - passRate) * costLarge;
+    var routedPer1k = largeDirectPer1k + smallTierPer1k + escalationPer1k;
+
+    var savingPer1k = baselinePer1k - routedPer1k;
+    var savingPct = baselinePer1k > 0 ? (savingPer1k / baselinePer1k) * 100 : 0;
+
+    var breakEvenPass = costLarge > 0 ? costSmall / costLarge : 1;
+    var breakEvenPassPct = breakEvenPass * 100;
+    var falseEconomy = passRate <= breakEvenPass;
+    var qualityWarning = passRatePct < 80;
+
+    return {
+      sharePct: sharePct,
+      passRatePct: passRatePct,
+      costLarge: costLarge,
+      costSmall: costSmall,
+      baselinePer1k: baselinePer1k,
+      largeDirectPer1k: largeDirectPer1k,
+      smallTierPer1k: smallTierPer1k,
+      escalationPer1k: escalationPer1k,
+      routedPer1k: routedPer1k,
+      savingPer1k: savingPer1k,
+      savingPct: savingPct,
+      breakEvenPass: breakEvenPass,
+      breakEvenPassPct: breakEvenPassPct,
+      falseEconomy: falseEconomy,
+      qualityWarning: qualityWarning
+    };
+  }
+
+  /**
+   * Module 3: Stage-gated capital
+   */
+  function calcStageGates(input) {
+    var src = input || {};
+    var utilHurdle = clamp(src.utilHurdle, 50, 90, 70);
+    var paybackHurdle = clamp(src.paybackHurdle, 2, 8, 4.5);
+    var projects = Array.isArray(src.projects) ? src.projects : [];
+
+    var totals = {
+      Scale: 0,
+      Optimize: 0,
+      'Partner/Lease': 0,
+      Pause: 0
+    };
+    var counts = {
+      Scale: 0,
+      Optimize: 0,
+      'Partner/Lease': 0,
+      Pause: 0
+    };
+    var totalCapital = 0;
+
+    var evaluated = projects.map(function (p) {
+      var capital = clamp(p.capital, 0, 500, 0);
+      var utilization = clamp(p.utilization, 0, 100, 0);
+      var payback = clamp(p.payback, 0.5, 20, 4);
+
+      var utilOK = utilization >= utilHurdle;
+      var payOK = payback <= paybackHurdle;
+      var status =
+        utilOK && payOK
+          ? 'Scale'
+          : !utilOK && payOK
+            ? 'Optimize'
+            : utilOK && !payOK
+              ? 'Partner/Lease'
+              : 'Pause';
+
+      totals[status] += capital;
+      counts[status] += 1;
+      totalCapital += capital;
+
+      return {
+        id: p.id,
+        name: p.name,
+        capital: capital,
+        utilization: utilization,
+        payback: payback,
+        utilOK: utilOK,
+        payOK: payOK,
+        status: status
+      };
+    });
+
+    var capitalReleasedNow = totals.Scale;
+    var capitalDeferred = totals.Pause + totals['Partner/Lease'];
+    var pausedShare = totalCapital > 0 ? totals.Pause / totalCapital : 0;
+
+    return {
+      utilHurdle: utilHurdle,
+      paybackHurdle: paybackHurdle,
+      projects: evaluated,
+      totals: totals,
+      counts: counts,
+      totalCapital: totalCapital,
+      capitalReleasedNow: capitalReleasedNow,
+      capitalDeferred: capitalDeferred,
+      pausedShare: pausedShare
+    };
+  }
+
+  /**
+   * Revenue levers uplift (Illustrative)
+   */
+  function calcRevenueUplift(input) {
+    var src = input || {};
+    var upliftPct = clamp(src.upliftPct, 0, 20, 10);
+    var baseRevenueB = clamp(src.baseRevenueB, 1, 500, 50);
+    var upliftUSD = (baseRevenueB * upliftPct) / 100;
+
+    return {
+      upliftPct: upliftPct,
+      baseRevenueB: baseRevenueB,
+      upliftUSD: upliftUSD,
+      projectedTotalB: baseRevenueB + upliftUSD
+    };
+  }
+
+  /**
+   * Module 4: Board scorecard
+   */
+  function calcScorecard(headroom, router, stageGates) {
+    var checks = [
+      headroom.headroomPct >= 5,
+      !router.falseEconomy && router.savingPct > 0,
+      stageGates.pausedShare <= 0.15
+    ];
+    var passCount = checks.filter(Boolean).length;
+    var verdict =
+      passCount === 3
+        ? 'Healthy: scale with discipline'
+        : passCount === 2
+          ? 'Watch: one lever is off target'
+          : 'At risk: rework before committing capital';
+    var verdictTone =
+      passCount === 3 ? 'positive' : passCount === 2 ? 'warning' : 'negative';
+
+    return {
+      checks: checks,
+      passCount: passCount,
+      verdict: verdict,
+      verdictTone: verdictTone
+    };
+  }
+
+  /**
+   * 3-Stream Revenue Model (Illustrative)
+   * Each stream: adoptionPct (0-100), pricePerUnit ($), volume (millions of units/accounts)
+   * Annual revenue ($B) = (adoptionPct / 100) * pricePerUnit * volumeM / 1000
+   */
+  function calcRevenueStreams(streamsInput) {
+    var src = streamsInput || {};
+    var defs = [
+      { id: 'ads', label: 'Smarter advertising', defAdopt: 65, defPrice: 120, defVol: 800, unitLabel: 'M active campaigns' },
+      { id: 'whatsapp', label: 'WhatsApp business AI', defAdopt: 35, defPrice: 95, defVol: 250, unitLabel: 'M business accounts' },
+      { id: 'premium', label: 'Premium AI services', defAdopt: 20, defPrice: 240, defVol: 60, unitLabel: 'M enterprise seats' }
+    ];
+
+    var totalB = 0;
+    var items = {};
+    defs.forEach(function (d) {
+      var s = src[d.id] || {};
+      var adoptionPct = clamp(s.adoptionPct, 0, 100, d.defAdopt);
+      var pricePerUnit = clamp(s.pricePerUnit, 10, 500, d.defPrice);
+      var volumeM = clamp(s.volumeM, 10, 1200, d.defVol);
+      var revenueB = ((adoptionPct / 100) * pricePerUnit * volumeM) / 1000;
+      totalB += revenueB;
+      items[d.id] = {
+        id: d.id,
+        label: d.label,
+        adoptionPct: adoptionPct,
+        pricePerUnit: pricePerUnit,
+        volumeM: volumeM,
+        unitLabel: d.unitLabel,
+        revenueB: revenueB
+      };
+    });
+
+    return {
+      items: items,
+      totalB: totalB
+    };
+  }
+
+  /**
+   * Cash-flow bridge waterfall (Illustrative)
+   */
+  function calcCashFlowBridge(input) {
+    var src = input || {};
+    var operatingCashFlowB = clamp(src.operatingCashFlowB, 80, 180, 130);
+    var capexB = clamp(src.capexB, 100, 160, 140);
+    var efficiencyGainPct = clamp(src.efficiencyGainPct, 0, 18, 6);
+    var aiRevenueB = clamp(src.aiRevenueB, 0, 100, 5);
+
+    var efficiencySavedB = (capexB * efficiencyGainPct) / 100;
+    var netFcfB = operatingCashFlowB - capexB + efficiencySavedB + aiRevenueB;
+
+    return {
+      operatingCashFlowB: operatingCashFlowB,
+      capexB: capexB,
+      efficiencyGainPct: efficiencyGainPct,
+      efficiencySavedB: efficiencySavedB,
+      aiRevenueB: aiRevenueB,
+      netFcfB: netFcfB
+    };
+  }
+
+  /**
+   * ROI & 5-year payback calculator (Illustrative)
+   */
+  function calcRoiPayback(input) {
+    var src = input || {};
+    var capexB = clamp(src.capexB, 20, 160, 140);
+    var utilizationPct = clamp(src.utilizationPct, 30, 100, 74);
+    var revPerComputeUnit = clamp(src.revPerComputeUnit, 0.2, 1.2, 0.55);
+
+    var annualReturnB = capexB * (utilizationPct / 100) * revPerComputeUnit;
+    var paybackYears = annualReturnB > 0 ? capexB / annualReturnB : 99;
+    var breakEvenYear = paybackYears <= 5 ? paybackYears : null;
+
+    var curve = [];
+    for (var y = 0; y <= 5; y++) {
+      curve.push({
+        year: y,
+        cumulativeB: -capexB + annualReturnB * y
+      });
+    }
+
+    return {
+      capexB: capexB,
+      utilizationPct: utilizationPct,
+      revPerComputeUnit: revPerComputeUnit,
+      annualReturnB: annualReturnB,
+      paybackYears: paybackYears,
+      breakEvenYear: breakEvenYear,
+      curve: curve
+    };
+  }
+
+  function computeAll(state) {
+    var headroom = calcHeadroom(state.headroom);
+    var router = calcRouter(state.router);
+    var stageGates = calcStageGates(state.stageGates);
+    var revenue = calcRevenueUplift(state.revenue);
+    var scorecard = calcScorecard(headroom, router, stageGates);
+    var revenueStreams = calcRevenueStreams(state.revenueStreams);
+    var cashBridge = calcCashFlowBridge({
+      operatingCashFlowB: state.cashBridge ? state.cashBridge.operatingCashFlowB : 130,
+      capexB: headroom.capexBase,
+      efficiencyGainPct: headroom.headroomPct,
+      aiRevenueB: revenueStreams.totalB * 0.1
+    });
+    var roiPayback = calcRoiPayback(state.roiCalc);
+
+    return {
+      headroom: headroom,
+      router: router,
+      stageGates: stageGates,
+      revenue: revenue,
+      scorecard: scorecard,
+      revenueStreams: revenueStreams,
+      cashBridge: cashBridge,
+      roiPayback: roiPayback
+    };
+  }
+
+  var api = {
+    THIN_SPACE: THIN_SPACE,
+    clamp: clamp,
+    formatBillions: formatBillions,
+    formatDollars: formatDollars,
+    formatPct: formatPct,
+    formatYears: formatYears,
+    calcHeadroom: calcHeadroom,
+    calcRouter: calcRouter,
+    calcStageGates: calcStageGates,
+    calcRevenueUplift: calcRevenueUplift,
+    calcRevenueStreams: calcRevenueStreams,
+    calcCashFlowBridge: calcCashFlowBridge,
+    calcRoiPayback: calcRoiPayback,
+    calcScorecard: calcScorecard,
+    computeAll: computeAll
+  };
+
+  root.Optimora = root.Optimora || {};
+  root.Optimora.calc = api;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script defer data-stitch-original-src="40d836389948eb7f===js/state.js">/* Meta Optimora — Shared Application State, Defaults & Presets */
+(function (root) {
+  'use strict';
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  var DEFAULT_STATE = {
+    preset: 'base',
+    headroom: {
+      capexBase: 140,
+      utilization: 3.0,
+      routing: 1.5,
+      timing: 1.5
+    },
+    router: {
+      sharePct: 60,
+      passRatePct: 85,
+      costLarge: 0.02,
+      costSmall: 0.004
+    },
+    stageGates: {
+      utilHurdle: 70,
+      paybackHurdle: 4.5,
+      projects: [
+        {
+          id: 'training-gpu',
+          name: 'Training GPU clusters',
+          capital: 52,
+          utilization: 78,
+          payback: 4.0
+        },
+        {
+          id: 'inference-fleet',
+          name: 'Inference fleet',
+          capital: 38,
+          utilization: 66,
+          payback: 3.0
+        },
+        {
+          id: 'dc-shells',
+          name: 'Data-centre shells and power',
+          capital: 30,
+          utilization: 74,
+          payback: 6.5
+        },
+        {
+          id: 'networking',
+          name: 'Networking and interconnect',
+          capital: 12,
+          utilization: 58,
+          payback: 5.5
+        },
+        {
+          id: 'edge-business',
+          name: 'Edge and business AI services',
+          capital: 8,
+          utilization: 82,
+          payback: 2.5
+        }
+      ]
+    },
+    revenue: {
+      upliftPct: 10,
+      baseRevenueB: 50
+    },
+    revenueStreams: {
+      ads: { adoptionPct: 65, pricePerUnit: 120, volumeM: 800 },
+      whatsapp: { adoptionPct: 35, pricePerUnit: 95, volumeM: 250 },
+      premium: { adoptionPct: 20, pricePerUnit: 240, volumeM: 60 }
+    },
+    cashBridge: {
+      operatingCashFlowB: 130
+    },
+    roiCalc: {
+      capexB: 140,
+      utilizationPct: 74,
+      revPerComputeUnit: 0.55
+    }
+  };
+
+  var PRESETS = {
+    low: {
+      preset: 'low',
+      headroom: {
+        capexBase: 135,
+        utilization: 2.0,
+        routing: 1.0,
+        timing: 1.0
+      },
+      router: {
+        sharePct: 45,
+        passRatePct: 76,
+        costLarge: 0.02,
+        costSmall: 0.004
+      },
+      stageGates: {
+        utilHurdle: 75,
+        paybackHurdle: 4.0,
+        projects: [
+          { id: 'training-gpu', name: 'Training GPU clusters', capital: 52, utilization: 70, payback: 4.0 },
+          { id: 'inference-fleet', name: 'Inference fleet', capital: 38, utilization: 60, payback: 3.0 },
+          { id: 'dc-shells', name: 'Data-centre shells and power', capital: 30, utilization: 68, payback: 6.5 },
+          { id: 'networking', name: 'Networking and interconnect', capital: 12, utilization: 52, payback: 5.5 },
+          { id: 'edge-business', name: 'Edge and business AI services', capital: 8, utilization: 76, payback: 2.5 }
+        ]
+      },
+      revenue: { upliftPct: 5, baseRevenueB: 50 },
+      revenueStreams: {
+        ads: { adoptionPct: 45, pricePerUnit: 100, volumeM: 700 },
+        whatsapp: { adoptionPct: 20, pricePerUnit: 75, volumeM: 200 },
+        premium: { adoptionPct: 12, pricePerUnit: 180, volumeM: 45 }
+      },
+      cashBridge: { operatingCashFlowB: 122 },
+      roiCalc: { capexB: 135, utilizationPct: 62, revPerComputeUnit: 0.42 }
+    },
+    base: clone(DEFAULT_STATE),
+    high: {
+      preset: 'high',
+      headroom: {
+        capexBase: 145,
+        utilization: 4.5,
+        routing: 2.0,
+        timing: 1.5
+      },
+      router: {
+        sharePct: 70,
+        passRatePct: 90,
+        costLarge: 0.02,
+        costSmall: 0.004
+      },
+      stageGates: {
+        utilHurdle: 68,
+        paybackHurdle: 5.0,
+        projects: [
+          { id: 'training-gpu', name: 'Training GPU clusters', capital: 52, utilization: 84, payback: 4.0 },
+          { id: 'inference-fleet', name: 'Inference fleet', capital: 38, utilization: 74, payback: 3.0 },
+          { id: 'dc-shells', name: 'Data-centre shells and power', capital: 30, utilization: 78, payback: 6.5 },
+          { id: 'networking', name: 'Networking and interconnect', capital: 12, utilization: 68, payback: 5.5 },
+          { id: 'edge-business', name: 'Edge and business AI services', capital: 8, utilization: 88, payback: 2.5 }
+        ]
+      },
+      revenue: { upliftPct: 16, baseRevenueB: 50 },
+      revenueStreams: {
+        ads: { adoptionPct: 82, pricePerUnit: 145, volumeM: 920 },
+        whatsapp: { adoptionPct: 52, pricePerUnit: 120, volumeM: 320 },
+        premium: { adoptionPct: 32, pricePerUnit: 290, volumeM: 80 }
+      },
+      cashBridge: { operatingCashFlowB: 142 },
+      roiCalc: { capexB: 145, utilizationPct: 84, revPerComputeUnit: 0.68 }
+    }
+  };
+
+  var currentState = clone(DEFAULT_STATE);
+  var listeners = [];
+
+  function getState() {
+    return currentState;
+  }
+
+  function getResults() {
+    return root.Optimora.calc.computeAll(currentState);
+  }
+
+  function getPresetResults(presetName) {
+    var p = PRESETS[presetName] || DEFAULT_STATE;
+    return root.Optimora.calc.computeAll(p);
+  }
+
+  function notify() {
+    var results = getResults();
+    listeners.forEach(function (fn) {
+      fn(currentState, results);
+    });
+  }
+
+  function subscribe(fn) {
+    if (typeof fn === 'function') {
+      listeners.push(fn);
+    }
+    return function unsubscribe() {
+      listeners = listeners.filter(function (item) {
+        return item !== fn;
+      });
+    };
+  }
+
+  function setHeadroomField(key, value) {
+    currentState.preset = 'custom';
+    currentState.headroom[key] = Number(value);
+    if (key === 'capexBase') {
+      currentState.roiCalc.capexB = Number(value);
+    }
+    notify();
+  }
+
+  function setRouterField(key, value) {
+    currentState.preset = 'custom';
+    currentState.router[key] = Number(value);
+    notify();
+  }
+
+  function setHurdleField(key, value) {
+    currentState.preset = 'custom';
+    currentState.stageGates[key] = Number(value);
+    notify();
+  }
+
+  function setProjectUtilization(projectId, value) {
+    currentState.preset = 'custom';
+    currentState.stageGates.projects = currentState.stageGates.projects.map(function (p) {
+      if (p.id === projectId) {
+        return {
+          id: p.id,
+          name: p.name,
+          capital: p.capital,
+          utilization: Number(value),
+          payback: p.payback
+        };
+      }
+      return p;
+    });
+    notify();
+  }
+
+  function moveProjectToStatus(projectId, targetStatus) {
+    currentState.preset = 'custom';
+    var utilH = currentState.stageGates.utilHurdle;
+    var payH = currentState.stageGates.paybackHurdle;
+    currentState.stageGates.projects = currentState.stageGates.projects.map(function (p) {
+      if (p.id !== projectId) return p;
+      var nextUtil = p.utilization;
+      var nextPay = p.payback;
+      if (targetStatus === 'Scale') {
+        nextUtil = Math.max(p.utilization, utilH + 4);
+        nextPay = Math.min(p.payback, payH);
+      } else if (targetStatus === 'Optimize') {
+        nextUtil = Math.max(35, utilH - 6);
+        nextPay = Math.min(p.payback, payH);
+      } else if (targetStatus === 'Partner/Lease') {
+        nextUtil = Math.max(p.utilization, utilH + 4);
+        nextPay = Math.max(p.payback, payH + 1);
+      } else if (targetStatus === 'Pause') {
+        nextUtil = Math.max(35, utilH - 10);
+        nextPay = Math.max(p.payback, payH + 1);
+      }
+      return {
+        id: p.id,
+        name: p.name,
+        capital: p.capital,
+        utilization: Math.min(100, Math.round(nextUtil)),
+        payback: Number(nextPay.toFixed(1))
+      };
+    });
+    notify();
+  }
+
+  function setRevenueUplift(value) {
+    currentState.preset = 'custom';
+    currentState.revenue.upliftPct = Number(value);
+    notify();
+  }
+
+  function setStreamField(streamId, key, value) {
+    currentState.preset = 'custom';
+    if (currentState.revenueStreams[streamId]) {
+      currentState.revenueStreams[streamId][key] = Number(value);
+      notify();
+    }
+  }
+
+  function setCashBridgeField(key, value) {
+    currentState.preset = 'custom';
+    currentState.cashBridge[key] = Number(value);
+    notify();
+  }
+
+  function setRoiField(key, value) {
+    currentState.preset = 'custom';
+    currentState.roiCalc[key] = Number(value);
+    notify();
+  }
+
+  function applyPreset(name) {
+    if (!PRESETS[name]) return;
+    currentState = clone(PRESETS[name]);
+    notify();
+  }
+
+  function resetState() {
+    currentState = clone(DEFAULT_STATE);
+    notify();
+  }
+
+  var api = {
+    DEFAULT_STATE: DEFAULT_STATE,
+    PRESETS: PRESETS,
+    getState: getState,
+    getResults: getResults,
+    getPresetResults: getPresetResults,
+    subscribe: subscribe,
+    setHeadroomField: setHeadroomField,
+    setRouterField: setRouterField,
+    setHurdleField: setHurdleField,
+    setProjectUtilization: setProjectUtilization,
+    moveProjectToStatus: moveProjectToStatus,
+    setRevenueUplift: setRevenueUplift,
+    setStreamField: setStreamField,
+    setCashBridgeField: setCashBridgeField,
+    setRoiField: setRoiField,
+    applyPreset: applyPreset,
+    resetState: resetState
+  };
+
+  root.Optimora = root.Optimora || {};
+  root.Optimora.state = api;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script defer data-stitch-original-src="68f695cecc3d6929===js/theme.js">/* Meta Optimora — Theme Manager (System / Light / Dark) */
+(function (root) {
+  'use strict';
+
+  var STORAGE_KEY = 'optimora-theme';
+  var VALID_MODES = ['system', 'light', 'dark'];
+
+  function readStoredMode() {
+    try {
+      var val = window.localStorage.getItem(STORAGE_KEY);
+      return VALID_MODES.indexOf(val) !== -1 ? val : 'system';
+    } catch (e) {
+      return 'system';
+    }
+  }
+
+  function writeStoredMode(mode) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, mode);
+    } catch (e) {
+      /* Storage blocked: continue in-memory */
+    }
+  }
+
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') {
+      return mode;
+    }
+    try {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    } catch (e) {
+      return 'light';
+    }
+  }
+
+  function applyTheme(mode) {
+    var resolved = resolveTheme(mode);
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', resolved === 'dark' ? '#0E1116' : '#FAFAF7');
+    }
+
+    var buttons = document.querySelectorAll('[data-theme-option]');
+    buttons.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-theme-option') === mode;
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  function initTheme() {
+    var currentMode = readStoredMode();
+    applyTheme(currentMode);
+
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-theme-option]');
+      if (!btn) return;
+      var nextMode = btn.getAttribute('data-theme-option');
+      if (VALID_MODES.indexOf(nextMode) === -1) return;
+      currentMode = nextMode;
+      writeStoredMode(nextMode);
+      applyTheme(nextMode);
+    });
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function () {
+        if (currentMode === 'system') {
+          applyTheme('system');
+        }
+      };
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', onChange);
+      } else if (typeof mq.addListener === 'function') {
+        mq.addListener(onChange);
+      }
+    }
+  }
+
+  root.Optimora = root.Optimora || {};
+  root.Optimora.theme = {
+    init: initTheme,
+    apply: applyTheme,
+    readStoredMode: readStoredMode
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script defer data-stitch-original-src="18bff1f03a0af96e===js/ui.js">/* Meta Optimora — Investor-Ready UI Renderer, Interactive Tools & Live Bindings */
+(function (root) {
+  'use strict';
+
+  var calc = root.Optimora.calc;
+  var stateApi = root.Optimora.state;
+
+  var DISCLAIMER_TEXT =
+    'Meta Optimora is an independent concept prototype, not an official Meta product. All figures other than the stated $135 billion investment are illustrative.';
+
+  var uiLocal = {
+    guidedStep: 1,
+    activeBmc: 'value',
+    activeRevTab: 'ads',
+    activeDeckSlide: '1',
+    compareOpen: false,
+    compareA: 'low',
+    compareB: 'high',
+    dragProjectId: null
+  };
+
+  function statusTone(status) {
+    if (status === 'Scale') return 'positive';
+    if (status === 'Optimize') return 'warning';
+    if (status === 'Partner/Lease') return 'accent';
+    return 'negative';
+  }
+
+  function statusIcon(status) {
+    if (status === 'Scale') {
+      return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2L7.1 10.1L10.9 6.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    if (status === 'Optimize') {
+      return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5H13M3 11H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="5" r="2" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="11" r="2" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/></svg>';
+    }
+    if (status === 'Partner/Lease') {
+      return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 3.5V12.5M10 3.5V12.5" stroke="currentColor" stroke-width="1.5"/></svg>';
+    }
+    return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5V10.5M9.5 5.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  }
+
+  function renderStatusPill(status) {
+    return (
+      '<span class="pill pill--' +
+      statusTone(status) +
+      '">' +
+      statusIcon(status) +
+      '<span>' +
+      status +
+      '</span></span>'
+    );
+  }
+
+  function renderTooltip(tipText, id) {
+    if (!tipText) return '';
+    return (
+      '<span class="tooltip-wrap">' +
+      '<button type="button" class="tooltip-btn" aria-describedby="' + id + '" aria-label="More info">?</button>' +
+      '<span id="' + id + '" role="tooltip" class="tooltip-bubble">' + tipText + '</span>' +
+      '</span>'
+    );
+  }
+
+  function renderSlider(opts) {
+    var tip = opts.tooltip ? renderTooltip(opts.tooltip, opts.id + '-tip') : '';
+    return (
+      '<div class="control-group">' +
+      '<div class="control-label-row">' +
+      '<label class="control-label" for="' + opts.id + '">' + opts.label + ' ' + tip + '</label>' +
+      '<output class="control-value num" for="' + opts.id + '" data-bind="' + opts.bind + '">' + opts.display + '</output>' +
+      '</div>' +
+      '<div class="range-wrap">' +
+      '<input id="' + opts.id + '" type="range" min="' + opts.min + '" max="' + opts.max + '" step="' + opts.step + '" value="' + opts.value + '" data-action="' + opts.action + '" aria-valuetext="' + opts.ariaValueText + '">' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderHeroSvg() {
+    return (
+      '<svg viewBox="0 0 460 230" width="100%" role="img" aria-label="Diagram showing $135 billion AI infrastructure spend splitting into Compute, Facilities, and Network bands">' +
+      '<rect x="10" y="75" width="110" height="80" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>' +
+      '<text x="65" y="109" text-anchor="middle" font-family="var(--font-serif)" font-size="22" font-weight="600" fill="var(--text)">$135B</text>' +
+      '<text x="65" y="131" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--text-muted)">AI CAPEX</text>' +
+      '<path class="hero-flow-line" d="M120 100 C165 100, 175 42, 225 42" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
+      '<path class="hero-flow-line" d="M120 115 C165 115, 175 115, 225 115" fill="none" stroke="var(--positive)" stroke-width="2.5"/>' +
+      '<path class="hero-flow-line" d="M120 130 C165 130, 175 188, 225 188" fill="none" stroke="var(--warning)" stroke-width="2.5"/>' +
+      '<rect x="225" y="18" width="225" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>' +
+      '<text x="242" y="40" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Compute</text>' +
+      '<text x="242" y="56" font-family="var(--font-sans)" font-size="11" fill="var(--text-muted)">GPUs, custom silicon, training</text>' +
+      '<rect x="225" y="91" width="225" height="48" rx="8" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1.2"/>' +
+      '<text x="242" y="113" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Facilities</text>' +
+      '<text x="242" y="129" font-family="var(--font-sans)" font-size="11" fill="var(--text-muted)">Data-centre shells, power, cooling</text>' +
+      '<rect x="225" y="164" width="225" height="48" rx="8" fill="var(--warning-soft)" stroke="var(--warning)" stroke-width="1.2"/>' +
+      '<text x="242" y="186" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Network</text>' +
+      '<text x="242" y="202" font-family="var(--font-sans)" font-size="11" fill="var(--text-muted)">Interconnects, fabric, edge links</text>' +
+      '</svg>'
+    );
+  }
+
+  /* ==================== STICKY MINI DASHBOARD + COMPARE DRAWER ==================== */
+  function renderCompareRows() {
+    var a = stateApi.getPresetResults(uiLocal.compareA);
+    var b = stateApi.getPresetResults(uiLocal.compareB);
+    var rows = [
+      ['Cash headroom (Illustrative)', calc.formatBillions(a.headroom.headroomUSD, 1) + ' (' + calc.formatPct(a.headroom.headroomPct, 1) + ')', calc.formatBillions(b.headroom.headroomUSD, 1) + ' (' + calc.formatPct(b.headroom.headroomPct, 1) + ')'],
+      ['Routing saving (Illustrative)', a.router.falseEconomy ? 'False economy' : calc.formatPct(a.router.savingPct, 0), b.router.falseEconomy ? 'False economy' : calc.formatPct(b.router.savingPct, 0)],
+      ['AI revenue streams (Illustrative)', calc.formatBillions(a.revenueStreams.totalB, 1), calc.formatBillions(b.revenueStreams.totalB, 1)],
+      ['Capital released (Scale)', calc.formatBillions(a.stageGates.capitalReleasedNow, 0), calc.formatBillions(b.stageGates.capitalReleasedNow, 0)],
+      ['Net Free Cash Flow (Illustrative)', calc.formatBillions(a.cashBridge.netFcfB, 1), calc.formatBillions(b.cashBridge.netFcfB, 1)],
+      ['Board verdict', a.scorecard.verdict, b.scorecard.verdict]
+    ];
+    return rows
+      .map(function (r) {
+        return '<tr><td><strong>' + r[0] + '</strong></td><td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td></tr>';
+      })
+      .join('');
+  }
+
+  function renderMiniDash(state, results) {
+    var container = document.getElementById('sticky-mini-dash');
+    if (!container) return;
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var p = state.preset;
+
+    container.innerHTML =
+      '<div class="container">' +
+      '<div class="mini-dash-inner">' +
+      '<div class="mini-kpis" aria-live="polite">' +
+      '<div class="mini-kpi"><span class="mini-kpi__label">Headroom:</span><span class="mini-kpi__val mini-kpi__val--accent" data-bind="mini.headroom">' + calc.formatBillions(hr.headroomUSD, 1) + '</span></div>' +
+      '<div class="mini-kpi"><span class="mini-kpi__label">Routing:</span><span class="mini-kpi__val" data-bind="mini.routing">' + (rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' saved') + '</span></div>' +
+      '<div class="mini-kpi"><span class="mini-kpi__label">Scale capex:</span><span class="mini-kpi__val" data-bind="mini.scale">' + calc.formatBillions(sg.capitalReleasedNow, 0) + '</span></div>' +
+      '</div>' +
+      '<div class="mini-actions">' +
+      '<div class="btn-group" role="group" aria-label="Scenario switcher">' +
+      '<button type="button" class="btn mini-btn ' + (p === 'low' ? 'btn--primary' : 'btn--secondary') + '" data-preset="low">Low</button>' +
+      '<button type="button" class="btn mini-btn ' + (p === 'base' ? 'btn--primary' : 'btn--secondary') + '" data-preset="base">Base</button>' +
+      '<button type="button" class="btn mini-btn ' + (p === 'high' ? 'btn--primary' : 'btn--secondary') + '" data-preset="high">High</button>' +
+      '</div>' +
+      '<button type="button" class="btn mini-btn ' + (uiLocal.compareOpen ? 'btn--primary' : 'btn--ghost') + '" data-action="toggle-compare" aria-expanded="' + (uiLocal.compareOpen ? 'true' : 'false') + '">Compare scenarios</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="compare-drawer"' + (uiLocal.compareOpen ? '' : ' hidden') + ' id="compare-drawer">' +
+      '<div class="grid-12" style="align-items:center;margin-bottom:12px">' +
+      '<div class="col-6">' +
+      '<label class="control-label" for="compare-a" style="margin-right:8px">Scenario A</label>' +
+      '<select id="compare-a" class="compare-select" data-compare="a">' +
+      '<option value="low"' + (uiLocal.compareA === 'low' ? ' selected' : '') + '>Low demand</option>' +
+      '<option value="base"' + (uiLocal.compareA === 'base' ? ' selected' : '') + '>Base demand</option>' +
+      '<option value="high"' + (uiLocal.compareA === 'high' ? ' selected' : '') + '>High demand</option>' +
+      '</select>' +
+      '</div>' +
+      '<div class="col-6">' +
+      '<label class="control-label" for="compare-b" style="margin-right:8px">Scenario B</label>' +
+      '<select id="compare-b" class="compare-select" data-compare="b">' +
+      '<option value="low"' + (uiLocal.compareB === 'low' ? ' selected' : '') + '>Low demand</option>' +
+      '<option value="base"' + (uiLocal.compareB === 'base' ? ' selected' : '') + '>Base demand</option>' +
+      '<option value="high"' + (uiLocal.compareB === 'high' ? ' selected' : '') + '>High demand</option>' +
+      '</select>' +
+      '</div>' +
+      '</div>' +
+      '<div class="table-wrap">' +
+      '<table><thead><tr><th>Metric (Illustrative)</th><th>Scenario A</th><th>Scenario B</th></tr></thead>' +
+      '<tbody data-bind="compare.rows">' + renderCompareRows() + '</tbody></table>' +
+      '</div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  /* ==================== GUIDED DEMO (4 STEPS) ==================== */
+  function renderGuidedDemoBody(state, results) {
+    var step = uiLocal.guidedStep;
+    var hr = results.headroom;
+    var sg = results.stageGates;
+    var sc = results.scorecard;
+
+    if (step === 1) {
+      return (
+        '<div class="grid-12" style="align-items:center">' +
+        '<div class="col-6">' +
+        '<span class="eyebrow">Step 1 of 4 &middot; The Problem</span>' +
+        '<h3>~$135' + calc.THIN_SPACE + 'B–$145' + calc.THIN_SPACE + 'B capex creates free-cash-flow pressure.</h3>' +
+        '<p class="muted">Front-loaded GPU and facility investments raise depreciation and squeeze near-term operating margins unless compute efficiency scales in lockstep.</p>' +
+        '</div>' +
+        '<div class="col-6 card">' +
+        renderSlider({
+          id: 'demo-capex',
+          label: 'Annual AI capex base ($B)',
+          min: 135,
+          max: 145,
+          step: 1,
+          value: state.headroom.capexBase,
+          bind: 'hr.capexBase',
+          display: calc.formatBillions(hr.capexBase, 0),
+          action: 'hr-capexBase',
+          ariaValueText: calc.formatBillions(hr.capexBase, 0),
+          tooltip: 'FY2026 guidance range from $135B to $145B.'
+        }) +
+        '<div class="stat-label">At this capex level, a 6% efficiency gain frees <strong class="num" data-bind="hr.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</strong> (Illustrative).</div>' +
+        '</div>' +
+        '</div>'
+      );
+    }
+    if (step === 2) {
+      return (
+        '<div class="grid-12" style="align-items:center">' +
+        '<div class="col-6">' +
+        '<span class="eyebrow">Step 2 of 4 &middot; Efficiency Levers</span>' +
+        '<h3>Raise utilization and route tasks to the cheapest passing model.</h3>' +
+        '<p class="muted">Combining cluster utilization gains with small-model workload routing unlocks 5–8% capital headroom without slowing product delivery.</p>' +
+        '</div>' +
+        '<div class="col-6 card">' +
+        renderSlider({
+          id: 'demo-util',
+          label: 'Utilization gain (% of base)',
+          min: 0,
+          max: 10,
+          step: 0.5,
+          value: state.headroom.utilization,
+          bind: 'hr.utilization',
+          display: calc.formatPct(hr.utilization, 1),
+          action: 'hr-utilization',
+          ariaValueText: calc.formatPct(hr.utilization, 1),
+          tooltip: 'Higher GPU scheduling density across training and inference.'
+        }) +
+        renderSlider({
+          id: 'demo-route',
+          label: 'Model routing gain (% of base)',
+          min: 0,
+          max: 4,
+          step: 0.5,
+          value: state.headroom.routing,
+          bind: 'hr.routing',
+          display: calc.formatPct(hr.routing, 1),
+          action: 'hr-routing',
+          ariaValueText: calc.formatPct(hr.routing, 1),
+          tooltip: 'Offloading routine inference from frontier models to smaller tiers.'
+        }) +
+        '<div class="stat-value stat-value--accent num" data-bind="hr.headroomUSD" style="margin-top:8px">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+        '<div class="stat-label num" data-bind="hr.headroomPctLine">' + calc.formatPct(hr.headroomPct, 1) + ' &middot; ' + hr.band + ' (Illustrative)</div>' +
+        '</div>' +
+        '</div>'
+      );
+    }
+    if (step === 3) {
+      return (
+        '<div class="grid-12" style="align-items:center">' +
+        '<div class="col-6">' +
+        '<span class="eyebrow">Step 3 of 4 &middot; Capital Gates</span>' +
+        '<h3>Gate every tranche on utilization and payback hurdles.</h3>' +
+        '<p class="muted">Projects clearing both hurdles scale immediately. High-demand, slow-payback shells shift to partner or lease structures.</p>' +
+        '</div>' +
+        '<div class="col-6 card">' +
+        renderSlider({
+          id: 'demo-sg-util',
+          label: 'Minimum utilization hurdle (%)',
+          min: 50,
+          max: 90,
+          step: 1,
+          value: state.stageGates.utilHurdle,
+          bind: 'sg.utilHurdle',
+          display: calc.formatPct(sg.utilHurdle, 0),
+          action: 'sg-utilHurdle',
+          ariaValueText: calc.formatPct(sg.utilHurdle, 0),
+          tooltip: 'Projects below this utilization must optimize before scaling.'
+        }) +
+        renderSlider({
+          id: 'demo-sg-pay',
+          label: 'Maximum payback hurdle (years)',
+          min: 2,
+          max: 8,
+          step: 0.5,
+          value: state.stageGates.paybackHurdle,
+          bind: 'sg.paybackHurdle',
+          display: calc.formatYears(sg.paybackHurdle),
+          action: 'sg-paybackHurdle',
+          ariaValueText: calc.formatYears(sg.paybackHurdle),
+          tooltip: 'Projects exceeding this payback shift to partner or lease.'
+        }) +
+        '<div class="stat-label" style="margin-top:8px"><strong class="num" data-bind="sc.capitalReleased">' + calc.formatBillions(sg.capitalReleasedNow, 0) + '</strong> released in Scale &middot; <strong class="num" data-bind="sc.capitalDeferred">' + calc.formatBillions(sg.capitalDeferred, 0) + '</strong> deferred/paused (Illustrative)</div>' +
+        '</div>' +
+        '</div>'
+      );
+    }
+    return (
+      '<div class="grid-12" style="align-items:center">' +
+      '<div class="col-6">' +
+      '<span class="eyebrow">Step 4 of 4 &middot; Board Verdict</span>' +
+      '<h3>Live governance decision: <span data-bind="sc.verdict">' + sc.verdict + '</span></h3>' +
+      '<p class="muted">All four calculators feed the Board Scorecard in real time. Export the four-slide deck or schedule whenever ready.</p>' +
+      '</div>' +
+      '<div class="col-6 card">' +
+      '<div class="eyebrow">Scorecard snapshot <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value stat-value--accent num" data-bind="hr.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+      '<div class="stat-label" style="margin-bottom:12px">Cash headroom &middot; <span data-bind="sc.scaleCount">' + sg.counts.Scale + ' projects in Scale</span></div>' +
+      '<div class="btn-group"><a class="btn btn--primary btn--sm" href="#/export">Open board export</a><a class="btn btn--secondary btn--sm" href="#/model">Full calculators</a></div>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ==================== 9-BLOCK BUSINESS MODEL CANVAS ==================== */
+  var BMC_BLOCKS = [
+    { id: 'partners', title: 'Key Partners', summary: 'Silicon foundries, power utilities, build-to-suit JV developers.', detail: 'Joint-venture data-centre developers and long-term energy PPA partners absorb shell construction risk until lease commencement, deferring upfront capex.' },
+    { id: 'activities', title: 'Key Activities', summary: 'Workload routing, cluster scheduling, quarterly stage-gate audits.', detail: 'Continuous model-tier routing, GPU utilization telemetry, and quarterly ROI gate reviews across every $1B+ infrastructure tranche.' },
+    { id: 'resources', title: 'Key Resources', summary: '~$135B–$145B AI capex, custom MTIA silicon, 3.3B+ daily users.', detail: 'Multi-gigawatt training clusters, custom inference accelerators, and massive consumer distribution surfaces across Family of Apps.' },
+    { id: 'value', title: 'Value Proposition', summary: 'Scale AI infrastructure without sacrificing margin or free cash flow.', detail: 'Connects engineering efficiency directly to CFO capital allocation so every compute watt generates measurable business value.' },
+    { id: 'relationships', title: 'Customer Relationships', summary: 'Automated ad performance, WhatsApp business agents, enterprise SLAs.', detail: 'Self-serve AI ad optimization for SMBs, conversational commerce agents on WhatsApp, and governed enterprise AI workspaces.' },
+    { id: 'channels', title: 'Channels', summary: 'Family of Apps, Reels, WhatsApp Business, Meta AI surfaces.', detail: 'Zero-CAC distribution across Facebook, Instagram, WhatsApp, and Ray-Ban Meta hardware—monetizing AI without building an external IaaS salesforce.' },
+    { id: 'segments', title: 'Customer Segments', summary: 'Performance advertisers, messaging merchants, enterprise teams.', detail: 'Millions of global advertisers, commerce merchants on WhatsApp, and mid-market/enterprise teams adopting managed AI workflows.' },
+    { id: 'costs', title: 'Cost Structure', summary: 'Server depreciation, power/cooling opex, inference compute per 1k tasks.', detail: 'Managed via utilization gains, workload routing (reducing cost per 1k tasks), and milestone-gated lease structures.' },
+    { id: 'revenues', title: 'Revenue Streams', summary: 'Smarter advertising, WhatsApp Business AI, premium AI services.', detail: 'Three compounding monetization engines tracked live in the Revenue Model below (all stream projections are Illustrative).' }
+  ];
+
+  function renderBmcDetail(blockId, results) {
+    var b = BMC_BLOCKS.find(function (x) { return x.id === blockId; }) || BMC_BLOCKS[3];
+    var metric = '';
+    if (b.id === 'costs') {
+      metric = 'Current routed cost: ' + calc.formatDollars(results.router.routedPer1k) + ' per 1k tasks (' + calc.formatPct(results.router.savingPct, 0) + ' saved, Illustrative).';
+    } else if (b.id === 'revenues') {
+      metric = 'Current 3-stream illustrative total: ' + calc.formatBillions(results.revenueStreams.totalB, 1) + ' / yr.';
+    } else if (b.id === 'resources') {
+      metric = 'Capital released in Scale: ' + calc.formatBillions(results.stageGates.capitalReleasedNow, 0) + ' of ' + calc.formatBillions(results.stageGates.totalCapital, 0) + ' (Illustrative).';
+    } else {
+      metric = 'Target cash headroom: ' + calc.formatBillions(results.headroom.headroomUSD, 1) + ' (' + results.headroom.band + ', Illustrative).';
+    }
+    return (
+      '<span class="eyebrow">Selected block &middot; <span class="tag">Illustrative</span></span>' +
+      '<h3>' + b.title + '</h3>' +
+      '<p class="muted">' + b.detail + '</p>' +
+      '<div class="banner banner--positive" style="margin-top:16px">' + statusIcon('Scale') + '<span class="num">' + metric + '</span></div>'
+    );
+  }
+
+  /* ==================== 3-STREAM REVENUE MODEL ==================== */
+  function renderRevenueBars(revStreams) {
+    var items = [revStreams.items.ads, revStreams.items.whatsapp, revStreams.items.premium];
+    var maxVal = Math.max(items[0].revenueB, items[1].revenueB, items[2].revenueB, 1);
+    return items
+      .map(function (it) {
+        var w = Math.min(100, (it.revenueB / maxVal) * 100);
+        return (
+          '<div class="stacked-bar-row">' +
+          '<div class="stacked-bar-head"><span>' + it.label + '</span><strong class="num">' + calc.formatBillions(it.revenueB, 1) + '</strong></div>' +
+          '<div class="stacked-bar"><div class="bar-seg bar-seg--scale" style="width:' + w.toFixed(1) + '%"></div></div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  /* ==================== WATERFALL & ROI CHARTS (INLINE SVG) ==================== */
+  function renderWaterfallSvg(cb) {
+    var vals = [
+      { label: 'Op. Cash', val: cb.operatingCashFlowB, start: 0, end: cb.operatingCashFlowB, color: 'var(--accent)' },
+      { label: 'Capex', val: -cb.capexB, start: cb.operatingCashFlowB, end: cb.operatingCashFlowB - cb.capexB, color: 'var(--negative)' },
+      { label: 'Efficiency', val: cb.efficiencySavedB, start: cb.operatingCashFlowB - cb.capexB, end: cb.operatingCashFlowB - cb.capexB + cb.efficiencySavedB, color: 'var(--positive)' },
+      { label: 'AI Rev', val: cb.aiRevenueB, start: cb.operatingCashFlowB - cb.capexB + cb.efficiencySavedB, end: cb.netFcfB, color: 'var(--positive)' },
+      { label: 'Net FCF', val: cb.netFcfB, start: 0, end: cb.netFcfB, color: cb.netFcfB >= 0 ? 'var(--positive)' : 'var(--negative)' }
+    ];
+    var minY = Math.min(0, cb.operatingCashFlowB - cb.capexB, cb.netFcfB) - 15;
+    var maxY = Math.max(cb.operatingCashFlowB, cb.netFcfB, 20) + 15;
+    var span = maxY - minY || 1;
+
+    function yPos(v) {
+      return 190 - ((v - minY) / span) * 160;
+    }
+
+    var zeroY = yPos(0);
+    var bars = vals
+      .map(function (b, idx) {
+        var x = 24 + idx * 92;
+        var yTop = Math.min(yPos(b.start), yPos(b.end));
+        var h = Math.max(4, Math.abs(yPos(b.start) - yPos(b.end)));
+        var txt = (b.val >= 0 && idx > 0 && idx < 4 ? '+' : '') + b.val.toFixed(1) + 'B';
+        return (
+          '<rect x="' + x + '" y="' + yTop.toFixed(1) + '" width="56" height="' + h.toFixed(1) + '" rx="4" fill="' + b.color + '" opacity="0.85"/>' +
+          '<text x="' + (x + 28) + '" y="' + (yTop - 6).toFixed(1) + '" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--text)">' + txt + '</text>' +
+          '<text x="' + (x + 28) + '" y="212" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--text-muted)">' + b.label + '</text>'
+        );
+      })
+      .join('');
+
+    return (
+      '<svg viewBox="0 0 490 225" width="100%" role="img" aria-label="Cash flow waterfall from Operating Cash Flow to Net Free Cash Flow">' +
+      '<line x1="12" y1="' + zeroY.toFixed(1) + '" x2="478" y2="' + zeroY.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="4 4"/>' +
+      bars +
+      '</svg>'
+    );
+  }
+
+  function renderRoiCurveSvg(roi) {
+    var minY = -roi.capexB - 10;
+    var maxY = Math.max(40, roi.curve[5].cumulativeB + 20);
+    var span = maxY - minY || 1;
+
+    function xPos(yr) {
+      return 40 + (yr / 5) * 410;
+    }
+    function yPos(v) {
+      return 185 - ((v - minY) / span) * 155;
+    }
+
+    var zeroY = yPos(0);
+    var pts = roi.curve
+      .map(function (pt) {
+        return xPos(pt.year).toFixed(1) + ',' + yPos(pt.cumulativeB).toFixed(1);
+      })
+      .join(' ');
+
+    var beMarker = '';
+    if (roi.breakEvenYear !== null) {
+      var bx = xPos(roi.breakEvenYear);
+      beMarker =
+        '<circle cx="' + bx.toFixed(1) + '" cy="' + zeroY.toFixed(1) + '" r="6" fill="var(--positive)" stroke="var(--surface)" stroke-width="2"/>' +
+        '<text x="' + bx.toFixed(1) + '" y="' + (zeroY - 12).toFixed(1) + '" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--positive)">Break-even Yr ' + roi.breakEvenYear.toFixed(1) + '</text>';
+    }
+
+    var xLabels = roi.curve
+      .map(function (pt) {
+        return '<text x="' + xPos(pt.year).toFixed(1) + '" y="210" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--text-muted)">Yr ' + pt.year + '</text>';
+      })
+      .join('');
+
+    return (
+      '<svg viewBox="0 0 490 222" width="100%" role="img" aria-label="5-year cumulative cash flow curve with break-even marker">' +
+      '<line x1="40" y1="' + zeroY.toFixed(1) + '" x2="450" y2="' + zeroY.toFixed(1) + '" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4"/>' +
+      '<text x="34" y="' + (zeroY + 4).toFixed(1) + '" text-anchor="end" font-family="var(--font-sans)" font-size="10" fill="var(--text-muted)">$0</text>' +
+      '<polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>' +
+      beMarker +
+      xLabels +
+      '</svg>'
+    );
+  }
+
+  /* ==================== KANBAN CAPITAL GATE BOARD ==================== */
+  function renderKanbanBoard(sg) {
+    var statuses = ['Scale', 'Optimize', 'Partner/Lease', 'Pause'];
+    return (
+      '<div class="kanban-board">' +
+      statuses
+        .map(function (st) {
+          var cards = sg.projects.filter(function (p) { return p.status === st; });
+          return (
+            '<div class="kanban-col" data-drop-status="' + st + '">' +
+            '<div class="kanban-col-head">' +
+            renderStatusPill(st) +
+            '<span class="stat-label num">' + calc.formatBillions(sg.totals[st], 0) + '</span>' +
+            '</div>' +
+            (cards.length
+              ? cards
+                  .map(function (c) {
+                    return (
+                      '<div class="kanban-card" draggable="true" data-drag-project="' + c.id + '" tabindex="0" aria-label="' + c.name + ', ' + calc.formatBillions(c.capital, 0) + ', status ' + c.status + '">' +
+                      '<strong>' + c.name + '</strong>' +
+                      '<div class="kanban-card-meta">' +
+                      '<span>' + calc.formatBillions(c.capital, 0) + '</span>' +
+                      '<span>' + c.utilization + '% util &middot; ' + c.payback.toFixed(1) + ' yrs</span>' +
+                      '</div>' +
+                      '</div>'
+                    );
+                  })
+                  .join('')
+              : '<p class="muted" style="font-size:0.8125rem;margin:8px 0">Drop a project card here</p>') +
+            '</div>'
+          );
+        })
+        .join('') +
+      '</div>'
+    );
+  }
+
+  /* ==================== SHARED SCORECARD & ROUTER BARS ==================== */
+  function renderRouterBars(rt) {
+    var maxCost = Math.max(rt.baselinePer1k, rt.routedPer1k, 0.01);
+    var baseWidth = (rt.baselinePer1k / maxCost) * 100;
+    var largeW = (rt.largeDirectPer1k / maxCost) * 100;
+    var smallW = (rt.smallTierPer1k / maxCost) * 100;
+    var escW = (rt.escalationPer1k / maxCost) * 100;
+
+    return (
+      '<div class="stacked-bar-row">' +
+      '<div class="stacked-bar-head"><span>Baseline (100% large model)</span><strong class="num">' + calc.formatDollars(rt.baselinePer1k) + '</strong></div>' +
+      '<div class="stacked-bar"><div class="bar-seg bar-seg--large" style="width:' + baseWidth.toFixed(1) + '%">Large model</div></div>' +
+      '</div>' +
+      '<div class="stacked-bar-row" style="margin-bottom:0">' +
+      '<div class="stacked-bar-head"><span>Routed (small + escalations)</span><strong class="num">' + calc.formatDollars(rt.routedPer1k) + '</strong></div>' +
+      '<div class="stacked-bar">' +
+      '<div class="bar-seg bar-seg--large" style="width:' + largeW.toFixed(1) + '%">' + (largeW > 14 ? 'Large' : '') + '</div>' +
+      '<div class="bar-seg bar-seg--small" style="width:' + smallW.toFixed(1) + '%">' + (smallW > 12 ? 'Small' : '') + '</div>' +
+      '<div class="bar-seg bar-seg--escalation" style="width:' + escW.toFixed(1) + '%">' + (escW > 12 ? 'Esc.' : '') + '</div>' +
+      '</div>' +
+      '<div class="legend-row">' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--surface-2)"></span>Large: ' + calc.formatDollars(rt.largeDirectPer1k) + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--positive-soft)"></span>Small: ' + calc.formatDollars(rt.smallTierPer1k) + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--warning-soft)"></span>Escalation: ' + calc.formatDollars(rt.escalationPer1k) + '</span>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderRouterSensitivitySvg(rt) {
+    var share = rt.sharePct / 100;
+    var maxCost = Math.max(rt.baselinePer1k * 1.4, 1);
+    function xPos(passPct) {
+      return 40 + ((passPct - 10) / 90) * 410;
+    }
+    function yPos(cost) {
+      return 140 - (Math.min(maxCost, Math.max(0, cost)) / maxCost) * 110;
+    }
+    var baseY = yPos(rt.baselinePer1k);
+    var p10 = 1000 * ((1 - share) * rt.costLarge + share * (rt.costSmall + 0.9 * rt.costLarge));
+    var p100 = 1000 * ((1 - share) * rt.costLarge + share * rt.costSmall);
+    var curX = xPos(rt.passRatePct);
+    var curY = yPos(rt.routedPer1k);
+    var beX = xPos(Math.min(100, Math.max(10, rt.breakEvenPassPct)));
+    var dotColor = rt.falseEconomy ? 'var(--negative)' : 'var(--positive)';
+
+    return (
+      '<svg viewBox="0 0 480 165" width="100%" role="img" aria-label="Unit economics chart showing routed cost per 1k tasks vs quality pass rate">' +
+      '<rect x="40" y="25" width="' + Math.max(0, beX - 40).toFixed(1) + '" height="115" fill="var(--negative-soft)" opacity="0.6"/>' +
+      '<line x1="40" y1="' + baseY.toFixed(1) + '" x2="450" y2="' + baseY.toFixed(1) + '" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<text x="448" y="' + (baseY - 6).toFixed(1) + '" text-anchor="end" font-family="var(--font-sans)" font-size="10" fill="var(--text-muted)">Baseline ' + calc.formatDollars(rt.baselinePer1k) + '</text>' +
+      '<line x1="40" y1="' + yPos(p10).toFixed(1) + '" x2="450" y2="' + yPos(p100).toFixed(1) + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+      '<circle cx="' + curX.toFixed(1) + '" cy="' + curY.toFixed(1) + '" r="5.5" fill="' + dotColor + '" stroke="var(--surface)" stroke-width="2"/>' +
+      '<text x="40" y="156" font-family="var(--font-sans)" font-size="10" fill="var(--text-muted)">10% pass</text>' +
+      '<text x="' + Math.max(44, beX).toFixed(1) + '" y="16" text-anchor="start" font-family="var(--font-sans)" font-size="10" font-weight="600" fill="var(--negative)">Break-even ' + Math.round(rt.breakEvenPassPct) + '%</text>' +
+      '<text x="450" y="156" text-anchor="end" font-family="var(--font-sans)" font-size="10" fill="var(--text-muted)">100% pass</text>' +
+      '</svg>'
+    );
+  }
+
+  function renderRouterBanners(rt) {
+    var html = '';
+    if (rt.falseEconomy) {
+      html +=
+        '<div class="banner banner--negative" role="alert">' +
+        statusIcon('Pause') +
+        '<span>False economy: escalations cost more than routing saves.</span>' +
+        '</div>';
+    }
+    if (rt.qualityWarning) {
+      html +=
+        '<div class="banner banner--warning">' +
+        statusIcon('Optimize') +
+        '<span>Quality warning: pass rate is below 80%.</span>' +
+        '</div>';
+    }
+    return html;
+  }
+
+  function renderStageRowsSummary(sg) {
+    return sg.projects
+      .map(function (p) {
+        return (
+          '<tr>' +
+          '<td><strong>' + p.name + '</strong></td>' +
+          '<td class="num">' + calc.formatBillions(p.capital, 0) + '</td>' +
+          '<td class="num">' + calc.formatPct(p.utilization, 0) + '</td>' +
+          '<td class="num">' + calc.formatYears(p.payback) + '</td>' +
+          '<td>' + renderStatusPill(p.status) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+  }
+
+  function renderStageCapitalBar(sg) {
+    var total = sg.totalCapital || 1;
+    var sW = (sg.totals.Scale / total) * 100;
+    var oW = (sg.totals.Optimize / total) * 100;
+    var pW = (sg.totals['Partner/Lease'] / total) * 100;
+    var xW = (sg.totals.Pause / total) * 100;
+
+    return (
+      '<div class="stacked-bar" style="height:34px">' +
+      '<div class="bar-seg bar-seg--scale" style="width:' + sW.toFixed(1) + '%">' + (sW > 10 ? 'Scale ' + calc.formatBillions(sg.totals.Scale, 0) : '') + '</div>' +
+      '<div class="bar-seg bar-seg--optimize" style="width:' + oW.toFixed(1) + '%">' + (oW > 10 ? 'Optimize ' + calc.formatBillions(sg.totals.Optimize, 0) : '') + '</div>' +
+      '<div class="bar-seg bar-seg--partner" style="width:' + pW.toFixed(1) + '%">' + (pW > 10 ? 'Partner ' + calc.formatBillions(sg.totals['Partner/Lease'], 0) : '') + '</div>' +
+      '<div class="bar-seg bar-seg--pause" style="width:' + xW.toFixed(1) + '%">' + (xW > 10 ? 'Pause ' + calc.formatBillions(sg.totals.Pause, 0) : '') + '</div>' +
+      '</div>' +
+      '<div class="legend-row">' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--positive-soft)"></span>Scale: ' + calc.formatBillions(sg.totals.Scale, 0) + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--warning-soft)"></span>Optimize: ' + calc.formatBillions(sg.totals.Optimize, 0) + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-soft)"></span>Partner/Lease: ' + calc.formatBillions(sg.totals['Partner/Lease'], 0) + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:var(--negative-soft)"></span>Pause: ' + calc.formatBillions(sg.totals.Pause, 0) + '</span>' +
+      '</div>'
+    );
+  }
+
+  function renderScorecardBlock(results, showDownloadBtn) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var sc = results.scorecard;
+
+    var routingText = rt.falseEconomy
+      ? 'False economy'
+      : calc.formatPct(rt.savingPct, 0) + ' saved';
+
+    return (
+      '<div class="grid-12" aria-live="polite">' +
+      '<div class="col-3 card">' +
+      '<div class="eyebrow">Cash headroom <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value stat-value--accent num" data-bind="sc.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+      '<div class="stat-label" data-bind="sc.headroomBand">' + hr.band + '</div>' +
+      '</div>' +
+      '<div class="col-3 card">' +
+      '<div class="eyebrow">Routing saving <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" data-bind="sc.routingSaving">' + routingText + '</div>' +
+      '<div class="stat-label">Per 1,000 inference tasks</div>' +
+      '</div>' +
+      '<div class="col-3 card">' +
+      '<div class="eyebrow">Capital released <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" data-bind="sc.capitalReleased">' + calc.formatBillions(sg.capitalReleasedNow, 0) + '</div>' +
+      '<div class="stat-label" data-bind="sc.scaleCount">' + sg.counts.Scale + ' projects in Scale</div>' +
+      '</div>' +
+      '<div class="col-3 card">' +
+      '<div class="eyebrow">Paused or deferred <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" data-bind="sc.capitalDeferred">' + calc.formatBillions(sg.capitalDeferred, 0) + '</div>' +
+      '<div class="stat-label" data-bind="sc.deferredCount">' + (sg.counts.Pause + sg.counts['Partner/Lease']) + ' projects gated</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="verdict-bar" aria-live="polite">' +
+      '<div>' +
+      '<div class="eyebrow">Board verdict <span class="tag">Illustrative</span></div>' +
+      '<strong class="serif" style="font-size:1.35rem" data-bind="sc.verdict">' + sc.verdict + '</strong>' +
+      '</div>' +
+      '<div class="btn-group">' +
+      '<span data-bind="sc.statusSummary">' +
+      renderStatusPill(sc.verdictTone === 'positive' ? 'Scale' : sc.verdictTone === 'warning' ? 'Optimize' : 'Pause') +
+      '</span>' +
+      (showDownloadBtn ? '<button type="button" class="btn btn--primary btn--sm" data-action="download-summary">Download summary</button>' : '') +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ==================== ROUTE: HOME (#/) ==================== */
+  function renderHome(state, results) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var rs = results.revenueStreams;
+    var cb = results.cashBridge;
+    var roi = results.roiPayback;
+    var activeStream = rs.items[uiLocal.activeRevTab] || rs.items.ads;
+
+    return (
+      /* 1. Hero */
+      '<section class="section">' +
+      '<div class="container grid-12" style="align-items:center">' +
+      '<div class="col-7">' +
+      '<span class="eyebrow">AI infrastructure &amp; financial optimization</span>' +
+      '<h1 tabindex="-1">Scale AI without scaling the risk.</h1>' +
+      '<p class="lead">How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?</p>' +
+      '<div class="btn-group" style="margin-top:24px">' +
+      '<button type="button" class="btn btn--primary" data-action="start-demo">Start the guided demo</button>' +
+      '<a class="btn btn--secondary" href="#/model">Open full model</a>' +
+      '</div>' +
+      '<div class="kpi-strip" aria-live="polite">' +
+      '<div class="kpi-strip-item">' +
+      '<div class="eyebrow">Cash headroom <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value stat-value--accent num" style="font-size:1.75rem" data-bind="hr.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+      '</div>' +
+      '<div class="kpi-strip-item">' +
+      '<div class="eyebrow">Routing saving <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" style="font-size:1.75rem" data-bind="sc.routingSaving">' + (rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' saved') + '</div>' +
+      '</div>' +
+      '<div class="kpi-strip-item">' +
+      '<div class="eyebrow">Capital released <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" style="font-size:1.75rem" data-bind="sc.capitalReleased">' + calc.formatBillions(sg.capitalReleasedNow, 0) + '</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="col-5">' +
+      '<div class="hero-diagram-card">' +
+      renderHeroSvg() +
+      '<div class="hero-counter-bar" aria-live="polite">' +
+      '<div>' +
+      '<div class="eyebrow" style="margin-bottom:2px">Estimated cash headroom <span class="tag">Illustrative</span></div>' +
+      '<span class="stat-label" data-bind="hero.band">' + hr.band + '</span>' +
+      '</div>' +
+      '<div style="text-align:right;white-space:nowrap;flex-shrink:0">' +
+      '<div class="stat-value stat-value--accent num" style="font-size:2rem;margin:0" data-bind="hero.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+      '<div class="stat-label num" data-bind="hero.headroomPct">' + calc.formatPct(hr.headroomPct, 1) + ' of capex</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 2. Guided Demo */
+      '<section id="guided-demo" class="section section--surface">' +
+      '<div class="container">' +
+      '<div class="section-head section-head--split">' +
+      '<div>' +
+      '<span class="eyebrow">Guided walkthrough &middot; <span class="tag">Illustrative</span></span>' +
+      '<h2>Four-step executive demo</h2>' +
+      '</div>' +
+      '<div class="btn-group">' +
+      '<button type="button" class="btn btn--secondary btn--sm" data-demo-nav="prev"' + (uiLocal.guidedStep === 1 ? ' disabled' : '') + '>Back</button>' +
+      '<button type="button" class="btn btn--primary btn--sm" data-demo-nav="next"' + (uiLocal.guidedStep === 4 ? ' disabled' : '') + '>Next</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="step-progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="' + uiLocal.guidedStep + '">' +
+      '<div class="step-progress__fill" data-bind="demo.progress" style="width:' + (uiLocal.guidedStep * 25) + '%"></div>' +
+      '</div>' +
+      '<div class="step-pills">' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.guidedStep === 1 ? 'btn--primary' : 'btn--secondary') + '" data-demo-step="1">1. Problem</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.guidedStep === 2 ? 'btn--primary' : 'btn--secondary') + '" data-demo-step="2">2. Levers</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.guidedStep === 3 ? 'btn--primary' : 'btn--secondary') + '" data-demo-step="3">3. Capital gates</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.guidedStep === 4 ? 'btn--primary' : 'btn--secondary') + '" data-demo-step="4">4. Board verdict</button>' +
+      '</div>' +
+      '<div class="card card--spacious" data-bind="demo.body">' + renderGuidedDemoBody(state, results) + '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 3. Interactive 9-Block Business Model Canvas */
+      '<section id="bmc-section" class="section">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      '<span class="eyebrow">Operating architecture &middot; <span class="tag">Illustrative</span></span>' +
+      '<h2>Interactive business model canvas</h2>' +
+      '<p class="muted">Select any of the nine building blocks to inspect how infrastructure discipline translates into financial value.</p>' +
+      '</div>' +
+      '<div class="grid-12" style="align-items:start">' +
+      '<div class="col-8 bmc-grid">' +
+      BMC_BLOCKS.map(function (b) {
+        return (
+          '<button type="button" class="bmc-block" data-bmc="' + b.id + '" aria-pressed="' + (uiLocal.activeBmc === b.id ? 'true' : 'false') + '">' +
+          '<span class="eyebrow" style="margin:0">Block</span>' +
+          '<span class="bmc-block__title">' + b.title + '</span>' +
+          '<p class="bmc-block__summary">' + b.summary + '</p>' +
+          '</button>'
+        );
+      }).join('') +
+      '</div>' +
+      '<aside class="col-4 card card--spacious" data-bind="bmc.detail" aria-live="polite">' +
+      renderBmcDetail(uiLocal.activeBmc, results) +
+      '</aside>' +
+      '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 4. Revenue Model (3 stream tabs + sliders + bar chart) */
+      '<section id="revenue-model" class="section section--surface">' +
+      '<div class="container">' +
+      '<div class="section-head section-head--split">' +
+      '<div>' +
+      '<span class="eyebrow">Revenue model &middot; <span class="tag">Illustrative</span></span>' +
+      '<h2>Three AI monetization streams</h2>' +
+      '</div>' +
+      '<div style="text-align:right" aria-live="polite">' +
+      '<div class="eyebrow">Combined annual total <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value stat-value--accent num" data-bind="rs.totalB">' + calc.formatBillions(rs.totalB, 1) + '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="tab-group" role="tablist" aria-label="Revenue streams" style="margin-bottom:20px">' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'ads' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="ads">Smarter advertising</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'whatsapp' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="whatsapp">WhatsApp business AI</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'premium' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="premium">Premium AI services</button>' +
+      '</div>' +
+      '<div class="grid-12">' +
+      '<div class="col-6 card card--spacious" data-bind="rs.sliders">' +
+      renderStreamSliders(activeStream) +
+      '</div>' +
+      '<div class="col-6 card card--spacious" aria-live="polite">' +
+      '<div class="eyebrow">Stream comparison <span class="tag">Illustrative</span></div>' +
+      '<h3 style="margin-bottom:16px">Annual revenue by stream</h3>' +
+      '<div data-bind="rs.bars">' + renderRevenueBars(rs) + '</div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 5. Unit Economics */
+      '<section id="unit-economics" class="section">' +
+      '<div class="container grid-12" style="align-items:center">' +
+      '<div class="col-5">' +
+      '<div class="eyebrow">Unit economics &middot; <span class="tag">Illustrative</span></div>' +
+      '<h2>Workload router &amp; false-economy guard</h2>' +
+      '<p class="muted">Route routine inference to a smaller model and escalate failures. If pass rates fall below break-even, escalations cost more than routing saves.</p>' +
+      '<div class="card" style="margin-top:16px" aria-live="polite">' +
+      '<div class="eyebrow">Saving per 1,000 tasks <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value num" data-bind="rt.savingUSD">' + calc.formatDollars(rt.savingPer1k) + '</div>' +
+      '<div class="stat-label num" data-bind="rt.savingLine">Saved per 1k tasks (' + calc.formatPct(rt.savingPct, 0) + ')</div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="col-7 card card--spacious">' +
+      renderSlider({
+        id: 'home-rt-share',
+        label: 'Small-model share (%)',
+        min: 0,
+        max: 100,
+        step: 1,
+        value: state.router.sharePct,
+        bind: 'rt.sharePct',
+        display: calc.formatPct(rt.sharePct, 0),
+        action: 'rt-sharePct',
+        ariaValueText: calc.formatPct(rt.sharePct, 0)
+      }) +
+      renderSlider({
+        id: 'home-rt-pass',
+        label: 'Quality pass rate (%)',
+        min: 10,
+        max: 100,
+        step: 1,
+        value: state.router.passRatePct,
+        bind: 'rt.passRatePct',
+        display: calc.formatPct(rt.passRatePct, 0),
+        action: 'rt-passRatePct',
+        ariaValueText: calc.formatPct(rt.passRatePct, 0)
+      }) +
+      renderSlider({
+        id: 'home-rt-large',
+        label: 'Large-model cost per task ($)',
+        min: 0.001,
+        max: 0.1,
+        step: 0.001,
+        value: state.router.costLarge,
+        bind: 'rt.costLarge',
+        display: calc.formatDollars(rt.costLarge, 3),
+        action: 'rt-costLarge',
+        ariaValueText: calc.formatDollars(rt.costLarge, 3)
+      }) +
+      renderSlider({
+        id: 'home-rt-small',
+        label: 'Small-model cost per task ($)',
+        min: 0.0002,
+        max: 0.05,
+        step: 0.0002,
+        value: state.router.costSmall,
+        bind: 'rt.costSmall',
+        display: calc.formatDollars(rt.costSmall, 4),
+        action: 'rt-costSmall',
+        ariaValueText: calc.formatDollars(rt.costSmall, 4)
+      }) +
+      '<div style="margin-top:16px" data-bind="rt.bars">' + renderRouterBars(rt) + '</div>' +
+      '<div style="margin-top:16px" data-bind="rt.curve">' + renderRouterSensitivitySvg(rt) + '</div>' +
+      '<div data-bind="rt.banners" aria-live="polite">' + renderRouterBanners(rt) + '</div>' +
+      '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 6. Draggable Capital Gate Board */
+      '<section id="capital-gate-board" class="section section--surface">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      '<div class="eyebrow">Stage-gated capital &middot; <span class="tag">Illustrative</span></div>' +
+      '<h2>Interactive capital gate board</h2>' +
+      '<p class="muted">Drag project cards across columns or adjust the utilization and payback hurdles to re-sort the $140' + calc.THIN_SPACE + 'B portfolio automatically.</p>' +
+      '</div>' +
+      '<div class="card" style="margin-bottom:20px">' +
+      '<div class="grid-12">' +
+      '<div class="col-6">' +
+      renderSlider({
+        id: 'home-sg-util',
+        label: 'Minimum utilization hurdle (%)',
+        min: 50,
+        max: 90,
+        step: 1,
+        value: state.stageGates.utilHurdle,
+        bind: 'sg.utilHurdle',
+        display: calc.formatPct(sg.utilHurdle, 0),
+        action: 'sg-utilHurdle',
+        ariaValueText: calc.formatPct(sg.utilHurdle, 0)
+      }) +
+      '</div>' +
+      '<div class="col-6">' +
+      renderSlider({
+        id: 'home-sg-payback',
+        label: 'Maximum payback hurdle (years)',
+        min: 2,
+        max: 8,
+        step: 0.5,
+        value: state.stageGates.paybackHurdle,
+        bind: 'sg.paybackHurdle',
+        display: calc.formatYears(sg.paybackHurdle),
+        action: 'sg-paybackHurdle',
+        ariaValueText: calc.formatYears(sg.paybackHurdle)
+      }) +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div data-bind="sg.kanban">' + renderKanbanBoard(sg) + '</div>' +
+      '</div>' +
+      '</section>' +
+
+      /* 7. Cash-flow Bridge & 8. ROI Payback Calculator */
+      '<section id="cash-flow-bridge" class="section">' +
+      '<div class="container grid-12">' +
+      '<article class="col-6 card card--spacious">' +
+      '<div class="card-header">' +
+      '<div><div class="eyebrow">Cash-flow bridge <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Operating cash to Free Cash Flow</h2></div>' +
+      '<div style="text-align:right" aria-live="polite">' +
+      '<div class="stat-value stat-value--accent num" data-bind="cb.netFcf">' + calc.formatBillions(cb.netFcfB, 1) + '</div>' +
+      '<div class="stat-label">Projected Net FCF</div>' +
+      '</div>' +
+      '</div>' +
+      '<div data-bind="cb.svg">' + renderWaterfallSvg(cb) + '</div>' +
+      renderSlider({
+        id: 'home-cb-ocf',
+        label: 'Operating cash flow ($B)',
+        min: 80,
+        max: 180,
+        step: 2,
+        value: cb.operatingCashFlowB,
+        bind: 'cb.ocf',
+        display: calc.formatBillions(cb.operatingCashFlowB, 0),
+        action: 'cb-ocf',
+        ariaValueText: calc.formatBillions(cb.operatingCashFlowB, 0)
+      }) +
+      renderSlider({
+        id: 'home-cb-capex',
+        label: 'Gross capex ($B)',
+        min: 135,
+        max: 145,
+        step: 1,
+        value: state.headroom.capexBase,
+        bind: 'hr.capexBase',
+        display: calc.formatBillions(hr.capexBase, 0),
+        action: 'hr-capexBase',
+        ariaValueText: calc.formatBillions(hr.capexBase, 0)
+      }) +
+      '</article>' +
+
+      '<article id="roi-payback" class="col-6 card card--spacious">' +
+      '<div class="card-header">' +
+      '<div><div class="eyebrow">ROI &amp; payback <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">5-year cumulative cash curve</h2></div>' +
+      '<div style="text-align:right" aria-live="polite">' +
+      '<div class="stat-value num" data-bind="roi.payback">' + calc.formatYears(roi.paybackYears) + '</div>' +
+      '<div class="stat-label" data-bind="roi.breakeven">' + (roi.breakEvenYear ? 'Break-even Yr ' + roi.breakEvenYear.toFixed(1) : 'Beyond 5-yr horizon') + '</div>' +
+      '</div>' +
+      '</div>' +
+      '<div data-bind="roi.svg">' + renderRoiCurveSvg(roi) + '</div>' +
+      renderSlider({
+        id: 'home-roi-util',
+        label: 'Fleet utilization (%)',
+        min: 30,
+        max: 100,
+        step: 1,
+        value: roi.utilizationPct,
+        bind: 'roi.util',
+        display: calc.formatPct(roi.utilizationPct, 0),
+        action: 'roi-util',
+        ariaValueText: calc.formatPct(roi.utilizationPct, 0)
+      }) +
+      renderSlider({
+        id: 'home-roi-rev',
+        label: 'Annual revenue per compute unit (index)',
+        min: 0.2,
+        max: 1.2,
+        step: 0.05,
+        value: roi.revPerComputeUnit,
+        bind: 'roi.revUnit',
+        display: roi.revPerComputeUnit.toFixed(2) + 'x',
+        action: 'roi-revUnit',
+        ariaValueText: roi.revPerComputeUnit.toFixed(2) + 'x'
+      }) +
+      '</article>' +
+      '</div>' +
+      '</section>' +
+
+      /* 9. Board Scorecard */
+      '<section id="board-scorecard" class="section section--surface">' +
+      '<div class="container">' +
+      '<div class="section-head section-head--split">' +
+      '<div>' +
+      '<div class="eyebrow">Executive roll-up &middot; <span class="tag">Illustrative</span></div>' +
+      '<h2>Board scorecard</h2>' +
+      '</div>' +
+      '<a class="btn btn--secondary btn--sm" href="#/export">Open presentation deck</a>' +
+      '</div>' +
+      renderScorecardBlock(results, true) +
+      '</div>' +
+      '</section>' +
+
+      /* Vision */
+      '<section class="section vision-band">' +
+      '<div class="container">' +
+      '<span class="eyebrow">Vision</span>' +
+      '<p class="vision-quote">Build smarter, monetize earlier and scale sustainably.</p>' +
+      '<a class="btn btn--primary" href="#/model">Explore full interactive model</a>' +
+      '</div>' +
+      '</section>'
+    );
+  }
+
+  function renderStreamSliders(stream) {
+    return (
+      '<div class="eyebrow">' + stream.label + ' &middot; <span class="tag">Illustrative</span></div>' +
+      '<div class="stat-value stat-value--accent num" style="margin-bottom:16px" data-bind="rs.activeRev">' + calc.formatBillions(stream.revenueB, 1) + '</div>' +
+      renderSlider({
+        id: 'rs-adopt',
+        label: 'Adoption rate (%)',
+        min: 0,
+        max: 100,
+        step: 1,
+        value: stream.adoptionPct,
+        bind: 'rs.adopt',
+        display: calc.formatPct(stream.adoptionPct, 0),
+        action: 'rs-adopt',
+        ariaValueText: calc.formatPct(stream.adoptionPct, 0)
+      }) +
+      renderSlider({
+        id: 'rs-price',
+        label: 'Annual price per unit ($)',
+        min: 10,
+        max: 500,
+        step: 5,
+        value: stream.pricePerUnit,
+        bind: 'rs.price',
+        display: calc.formatDollars(stream.pricePerUnit, 0),
+        action: 'rs-price',
+        ariaValueText: calc.formatDollars(stream.pricePerUnit, 0)
+      }) +
+      renderSlider({
+        id: 'rs-vol',
+        label: 'Addressable volume (' + stream.unitLabel + ')',
+        min: 10,
+        max: 1200,
+        step: 10,
+        value: stream.volumeM,
+        bind: 'rs.vol',
+        display: stream.volumeM + 'M',
+        action: 'rs-vol',
+        ariaValueText: stream.volumeM + ' million'
+      })
+    );
+  }
+
+  /* ==================== ROUTE: PLATFORM (#/platform) ==================== */
+  function renderPlatform() {
+    return (
+      '<section class="section">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      '<span class="eyebrow">Platform architecture</span>' +
+      '<h1 tabindex="-1">Three pillars that link compute to cash flow.</h1>' +
+      '<p class="lead">Meta Optimora pairs technical resource efficiency with capital discipline so AI scale strengthens free cash flow.</p>' +
+      '</div>' +
+      '<div class="card card--spacious grid-12" style="margin-bottom:24px;align-items:center">' +
+      '<div class="col-7">' +
+      '<span class="eyebrow">Pillar 01</span>' +
+      '<h2>Reduce cost</h2>' +
+      '<p class="muted">Cut unit compute cost before adding new capacity.</p>' +
+      '<ul class="pillar-list">' +
+      '<li>Raise utilization of GPUs and facilities through consolidated scheduling.</li>' +
+      '<li>Route each task to the cheapest model that passes quality checks.</li>' +
+      '<li>Time capacity builds to verified demand with flexible vendor terms.</li>' +
+      '</ul>' +
+      '</div>' +
+      '<div class="col-5">' +
+      '<svg viewBox="0 0 320 160" width="100%" role="img" aria-label="Utilization and model routing cost reduction diagram">' +
+      '<rect x="12" y="20" width="296" height="120" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>' +
+      '<rect x="32" y="46" width="256" height="22" rx="6" fill="var(--surface)" stroke="var(--border)"/>' +
+      '<rect x="32" y="46" width="160" height="22" rx="6" fill="var(--positive-soft)" stroke="var(--positive)"/>' +
+      '<text x="42" y="61" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--positive)">Small model tier (60%)</text>' +
+      '<rect x="32" y="88" width="256" height="22" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>' +
+      '<text x="42" y="103" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--accent)">Higher GPU cluster utilization</text>' +
+      '</svg>' +
+      '</div>' +
+      '</div>' +
+      '<div class="card card--spacious" style="margin-bottom:24px">' +
+      '<div class="section-head" style="margin-bottom:24px">' +
+      '<span class="eyebrow">Pillar 02</span>' +
+      '<h2>Increase revenue</h2>' +
+      '<p class="muted">Pair infrastructure outlays with near-term commercial monetization.</p>' +
+      '</div>' +
+      '<div class="grid-12">' +
+      '<div class="col-4 card"><h3>Smarter advertising</h3><p class="muted"><strong>Serves:</strong> Global performance advertisers.</p><p class="muted"><strong>Does:</strong> Lifts ad ranking and creative conversion.</p><p class="muted"><strong>Pays back:</strong> Inference fleet and ranking GPUs.</p></div>' +
+      '<div class="col-4 card"><h3>WhatsApp business AI</h3><p class="muted"><strong>Serves:</strong> Merchants and service teams.</p><p class="muted"><strong>Does:</strong> Automates sales and support chats.</p><p class="muted"><strong>Pays back:</strong> Edge inference and messaging servers.</p></div>' +
+      '<div class="col-4 card"><h3>Premium AI services</h3><p class="muted"><strong>Serves:</strong> Mid-market and enterprise teams.</p><p class="muted"><strong>Does:</strong> Delivers managed AI campaign workflows.</p><p class="muted"><strong>Pays back:</strong> Training clusters and software R&amp;D.</p></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="card card--spacious grid-12" style="margin-bottom:48px;align-items:center">' +
+      '<div class="col-7">' +
+      '<span class="eyebrow">Pillar 03</span>' +
+      '<h2>Protect cash flow</h2>' +
+      '<p class="muted">Rank every capital tranche by expected return before release.</p>' +
+      '<ul class="pillar-list">' +
+      '<li>Score projects against utilization and payback hurdles every quarter.</li>' +
+      '<li>Shift long-payback facility shells to partner or lease structures.</li>' +
+      '<li>Pause low-utilization expansion until demand catches up.</li>' +
+      '</ul>' +
+      '</div>' +
+      '<div class="col-5">' +
+      '<svg viewBox="0 0 320 160" width="100%" role="img" aria-label="Stage-gated capital ranking diagram">' +
+      '<rect x="12" y="20" width="296" height="120" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>' +
+      '<rect x="32" y="42" width="190" height="20" rx="5" fill="var(--positive-soft)" stroke="var(--positive)"/>' +
+      '<text x="40" y="56" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--positive)">1. Scale (meets both hurdles)</text>' +
+      '<rect x="32" y="72" width="145" height="20" rx="5" fill="var(--warning-soft)" stroke="var(--warning)"/>' +
+      '<text x="40" y="86" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--warning)">2. Optimize utilization</text>' +
+      '<rect x="32" y="102" width="110" height="20" rx="5" fill="var(--negative-soft)" stroke="var(--negative)"/>' +
+      '<text x="40" y="116" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--negative)">3. Pause or defer</text>' +
+      '</svg>' +
+      '</div>' +
+      '</div>' +
+      '<div class="verdict-bar"><strong class="serif" style="font-size:1.35rem">Every computing resource creates measurable business value.</strong><a class="btn btn--primary" href="#/model">Test in the model</a></div>' +
+      '</div>' +
+      '</section>'
+    );
+  }
+
+  /* ==================== ROUTE: HOW IT WORKS (#/how-it-works) ==================== */
+  function renderHowItWorks() {
+    return (
+      '<section class="section">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      '<span class="eyebrow">Operating loop</span>' +
+      '<h1 tabindex="-1">Prove, Scale, Optimize.</h1>' +
+      '<p class="lead">Capital moves forward only when technical utilization and financial payback clear their gates.</p>' +
+      '</div>' +
+      '<div class="grid-12" style="align-items:start">' +
+      '<div class="col-7 card card--spacious">' +
+      '<svg viewBox="0 0 560 220" width="100%" role="img" aria-label="Operating loop: Prove, Scale, Optimize with gates between stages">' +
+      '<rect x="16" y="28" width="150" height="106" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>' +
+      '<text x="32" y="56" font-family="var(--font-serif)" font-size="18" font-weight="600" fill="var(--text)">1. Prove</text>' +
+      '<text x="32" y="78" font-family="var(--font-sans)" font-size="12" fill="var(--text-muted)">Fund a small pilot.</text>' +
+      '<text x="32" y="98" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--accent)">Gate: 2 quarters on target</text>' +
+      '<path d="M168 81 H198" stroke="var(--text-muted)" stroke-width="2"/>' +
+      '<rect x="204" y="28" width="150" height="106" rx="10" fill="var(--surface-2)" stroke="var(--positive)" stroke-width="1.5"/>' +
+      '<text x="220" y="56" font-family="var(--font-serif)" font-size="18" font-weight="600" fill="var(--text)">2. Scale</text>' +
+      '<text x="220" y="78" font-family="var(--font-sans)" font-size="12" fill="var(--text-muted)">Release next tranche.</text>' +
+      '<text x="220" y="98" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--positive)">Gate: payback in hurdle</text>' +
+      '<path d="M356 81 H386" stroke="var(--text-muted)" stroke-width="2"/>' +
+      '<rect x="392" y="28" width="152" height="106" rx="10" fill="var(--surface-2)" stroke="var(--warning)" stroke-width="1.5"/>' +
+      '<text x="408" y="56" font-family="var(--font-serif)" font-size="18" font-weight="600" fill="var(--text)">3. Optimize</text>' +
+      '<text x="408" y="78" font-family="var(--font-sans)" font-size="12" fill="var(--text-muted)">Route &amp; retire weak nodes.</text>' +
+      '<text x="408" y="98" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--warning)">Gate: reinvest headroom</text>' +
+      '<path d="M468 136 V178 H91 V140" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 4"/>' +
+      '<text x="280" y="196" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--text-muted)">HEADROOM REINVESTED INTO PROVEN PROJECTS</text>' +
+      '</svg>' +
+      '<div class="grid-12" style="margin-top:24px">' +
+      '<div class="col-4"><h3>1. Prove</h3><p class="muted">Fund a small pilot. Gate: utilization and quality targets met for two consecutive quarters.</p></div>' +
+      '<div class="col-4"><h3>2. Scale</h3><p class="muted">Release the next capital tranche. Gate: payback inside hurdle and revenue per compute unit rising.</p></div>' +
+      '<div class="col-4"><h3>3. Optimize</h3><p class="muted">Route workloads, lease for peaks, retire weak capacity. Gate: headroom reinvested into proven projects.</p></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="col-5">' +
+      '<div class="card">' +
+      '<div class="card-header"><h2 style="font-size:1.4rem;margin:0">Decision rules</h2></div>' +
+      '<div class="table-wrap" style="border:0">' +
+      '<table><thead><tr><th>Status</th><th>Condition</th><th>Action</th></tr></thead><tbody>' +
+      '<tr><td>' + renderStatusPill('Scale') + '</td><td>Utilization &ge; hurdle &amp; payback &le; hurdle</td><td>Release next tranche</td></tr>' +
+      '<tr><td>' + renderStatusPill('Optimize') + '</td><td>Utilization &lt; hurdle &amp; payback &le; hurdle</td><td>Fix utilization first</td></tr>' +
+      '<tr><td>' + renderStatusPill('Partner/Lease') + '</td><td>Utilization &ge; hurdle &amp; payback &gt; hurdle</td><td>Use partner or lease</td></tr>' +
+      '<tr><td>' + renderStatusPill('Pause') + '</td><td>Both hurdles missed</td><td>Hold capital spend</td></tr>' +
+      '</tbody></table>' +
+      '</div>' +
+      '</div>' +
+      '<div class="btn-group" style="margin-top:16px"><a class="btn btn--primary" href="#/model">Run the interactive model</a></div>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</section>'
+    );
+  }
+
+  /* ==================== ROUTE: MODEL (#/model) ==================== */
+  function renderModel(state, results) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var p = state.preset;
+    var gaugePct = Math.min(100, Math.max(0, (hr.headroomPct / 18) * 100));
+    var targetStart = (5 / 18) * 100;
+    var targetWidth = ((8 - 5) / 18) * 100;
+
+    return (
+      '<section class="section">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      '<span class="eyebrow">Interactive financial model</span>' +
+      '<h1 tabindex="-1">Test the levers in real time.</h1>' +
+      '<p class="lead">All defaults are illustrative except the $135' + calc.THIN_SPACE + 'B–$145' + calc.THIN_SPACE + 'B capex range and 5–8% headroom target.</p>' +
+      '</div>' +
+      '<div class="preset-bar">' +
+      '<div class="btn-group" role="group" aria-label="Demand presets">' +
+      '<span class="eyebrow" style="margin:0 8px 0 0">Demand preset</span>' +
+      '<button type="button" class="btn btn--sm ' + (p === 'low' ? 'btn--primary' : 'btn--secondary') + '" data-preset="low">Low</button>' +
+      '<button type="button" class="btn btn--sm ' + (p === 'base' ? 'btn--primary' : 'btn--secondary') + '" data-preset="base">Base</button>' +
+      '<button type="button" class="btn btn--sm ' + (p === 'high' ? 'btn--primary' : 'btn--secondary') + '" data-preset="high">High</button>' +
+      '</div>' +
+      '<div class="btn-group">' +
+      '<a class="btn btn--sm btn--secondary" href="#/export">Board &amp; capital export</a>' +
+      '<button type="button" class="btn btn--sm btn--ghost" data-action="reset">Reset to defaults</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="grid-12" style="margin-bottom:24px">' +
+      '<article class="col-6 card card--spacious">' +
+      '<div class="card-header">' +
+      '<div><div class="eyebrow">Module 1 <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Cash headroom</h2></div>' +
+      '<div style="text-align:right" aria-live="polite">' +
+      '<div class="stat-value stat-value--accent num" data-bind="hr.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div>' +
+      '<div class="stat-label num" data-bind="hr.headroomPctLine">' + calc.formatPct(hr.headroomPct, 1) + ' &middot; ' + hr.band + '</div>' +
+      '</div>' +
+      '</div>' +
+      renderSlider({ id: 'mod-hr-capex', label: 'Capex base ($B)', min: 135, max: 145, step: 1, value: state.headroom.capexBase, bind: 'hr.capexBase', display: calc.formatBillions(hr.capexBase, 0), action: 'hr-capexBase', ariaValueText: calc.formatBillions(hr.capexBase, 0) }) +
+      renderSlider({ id: 'mod-hr-util', label: 'Utilization gain (% of base)', min: 0, max: 10, step: 0.5, value: state.headroom.utilization, bind: 'hr.utilization', display: calc.formatPct(hr.utilization, 1), action: 'hr-utilization', ariaValueText: calc.formatPct(hr.utilization, 1) }) +
+      renderSlider({ id: 'mod-hr-route', label: 'Model routing gain (% of base)', min: 0, max: 4, step: 0.5, value: state.headroom.routing, bind: 'hr.routing', display: calc.formatPct(hr.routing, 1), action: 'hr-routing', ariaValueText: calc.formatPct(hr.routing, 1) }) +
+      renderSlider({ id: 'mod-hr-timing', label: 'Build timing &amp; vendor flexibility (% of base)', min: 0, max: 4, step: 0.5, value: state.headroom.timing, bind: 'hr.timing', display: calc.formatPct(hr.timing, 1), action: 'hr-timing', ariaValueText: calc.formatPct(hr.timing, 1) }) +
+      '<div class="gauge"><div class="gauge-track"><div class="gauge-target" style="left:' + targetStart.toFixed(1) + '%;width:' + targetWidth.toFixed(1) + '%"></div><div class="gauge-fill" data-bind="hr.gaugeFill" style="width:' + gaugePct.toFixed(1) + '%"></div><div class="gauge-marker" data-bind="hr.gaugeMarker" style="left:' + gaugePct.toFixed(1) + '%"></div></div><div class="gauge-labels"><span>0%</span><span>5–8% target</span><span>18%</span></div></div>' +
+      '</article>' +
+      '<article class="col-6 card card--spacious">' +
+      '<div class="card-header">' +
+      '<div><div class="eyebrow">Module 2 <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Workload router</h2></div>' +
+      '<div style="text-align:right" aria-live="polite">' +
+      '<div class="stat-value num" data-bind="rt.savingUSD">' + calc.formatDollars(rt.savingPer1k) + '</div>' +
+      '<div class="stat-label num" data-bind="rt.savingLine">Saved per 1k tasks (' + calc.formatPct(rt.savingPct, 0) + ')</div>' +
+      '</div>' +
+      '</div>' +
+      renderSlider({ id: 'mod-rt-share', label: 'Share routed to small model (%)', min: 0, max: 100, step: 1, value: state.router.sharePct, bind: 'rt.sharePct', display: calc.formatPct(rt.sharePct, 0), action: 'rt-sharePct', ariaValueText: calc.formatPct(rt.sharePct, 0) }) +
+      renderSlider({ id: 'mod-rt-pass', label: 'Small-model quality pass rate (%)', min: 10, max: 100, step: 1, value: state.router.passRatePct, bind: 'rt.passRatePct', display: calc.formatPct(rt.passRatePct, 0), action: 'rt-passRatePct', ariaValueText: calc.formatPct(rt.passRatePct, 0) }) +
+      renderSlider({ id: 'mod-rt-large', label: 'Large-model cost per task ($)', min: 0.001, max: 0.1, step: 0.001, value: state.router.costLarge, bind: 'rt.costLarge', display: calc.formatDollars(rt.costLarge, 3), action: 'rt-costLarge', ariaValueText: calc.formatDollars(rt.costLarge, 3) }) +
+      renderSlider({ id: 'mod-rt-small', label: 'Small-model cost per task ($)', min: 0.0002, max: 0.05, step: 0.0002, value: state.router.costSmall, bind: 'rt.costSmall', display: calc.formatDollars(rt.costSmall, 4), action: 'rt-costSmall', ariaValueText: calc.formatDollars(rt.costSmall, 4) }) +
+      '<div style="margin-top:16px" data-bind="rt.bars">' + renderRouterBars(rt) + '</div>' +
+      '<div style="margin-top:16px" data-bind="rt.curve">' + renderRouterSensitivitySvg(rt) + '</div>' +
+      '<div class="stat-label" style="margin-top:12px">Break-even pass rate: <strong class="num" data-bind="rt.breakEven">' + calc.formatPct(rt.breakEvenPassPct, 0) + '</strong></div>' +
+      '<div data-bind="rt.banners" aria-live="polite">' + renderRouterBanners(rt) + '</div>' +
+      '</article>' +
+      '</div>' +
+      '<article class="card card--spacious" style="margin-bottom:24px">' +
+      '<div class="card-header">' +
+      '<div><div class="eyebrow">Revenue model <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Three AI monetization streams</h2></div>' +
+      '<div style="text-align:right" aria-live="polite"><div class="eyebrow">Combined annual total <span class="tag">Illustrative</span></div><div class="stat-value stat-value--accent num" data-bind="rs.totalB">' + calc.formatBillions(results.revenueStreams.totalB, 1) + '</div></div>' +
+      '</div>' +
+      '<div class="tab-group" role="tablist" aria-label="Revenue streams in model" style="margin-bottom:20px">' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'ads' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="ads">Smarter advertising</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'whatsapp' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="whatsapp">WhatsApp business AI</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeRevTab === 'premium' ? 'btn--primary' : 'btn--secondary') + '" data-rev-tab="premium">Premium AI services</button>' +
+      '</div>' +
+      '<div class="grid-12">' +
+      '<div class="col-6" data-bind="rs.sliders">' + renderStreamSliders(results.revenueStreams.items[uiLocal.activeRevTab] || results.revenueStreams.items.ads) + '</div>' +
+      '<div class="col-6" aria-live="polite"><div class="eyebrow">Stream comparison <span class="tag">Illustrative</span></div><h3 style="margin-bottom:16px">Annual revenue by stream</h3><div data-bind="rs.bars">' + renderRevenueBars(results.revenueStreams) + '</div></div>' +
+      '</div>' +
+      '</article>' +
+      '<article class="card card--spacious" style="margin-bottom:24px">' +
+      '<div class="card-header"><div><div class="eyebrow">Module 3 <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Stage-gated capital ($140' + calc.THIN_SPACE + 'B)</h2></div></div>' +
+      '<div class="grid-12" style="margin-bottom:20px">' +
+      '<div class="col-6">' + renderSlider({ id: 'mod-sg-util', label: 'Minimum utilization hurdle (%)', min: 50, max: 90, step: 1, value: state.stageGates.utilHurdle, bind: 'sg.utilHurdle', display: calc.formatPct(sg.utilHurdle, 0), action: 'sg-utilHurdle', ariaValueText: calc.formatPct(sg.utilHurdle, 0) }) + '</div>' +
+      '<div class="col-6">' + renderSlider({ id: 'mod-sg-payback', label: 'Maximum payback hurdle (years)', min: 2, max: 8, step: 0.5, value: state.stageGates.paybackHurdle, bind: 'sg.paybackHurdle', display: calc.formatYears(sg.paybackHurdle), action: 'sg-paybackHurdle', ariaValueText: calc.formatYears(sg.paybackHurdle) }) + '</div>' +
+      '</div>' +
+      '<div data-bind="sg.capitalBar" style="margin-bottom:20px">' + renderStageCapitalBar(sg) + '</div>' +
+      '<div class="table-wrap"><table><thead><tr><th>Project</th><th>Capital</th><th>Forecast utilization</th><th>Payback</th><th>Status</th></tr></thead><tbody>' +
+      sg.projects.map(function (proj) {
+        return (
+          '<tr><td><strong>' + proj.name + '</strong></td><td class="num">' + calc.formatBillions(proj.capital, 0) + '</td><td style="min-width:210px"><div class="control-label-row" style="margin-bottom:2px"><label class="sr-only" for="proj-util-' + proj.id + '">' + proj.name + ' utilization</label><output class="control-value num" for="proj-util-' + proj.id + '" data-bind="sg.projVal.' + proj.id + '">' + calc.formatPct(proj.utilization, 0) + '</output></div><input id="proj-util-' + proj.id + '" type="range" min="30" max="100" step="1" value="' + proj.utilization + '" data-action="sg-proj" data-project-id="' + proj.id + '" aria-valuetext="' + calc.formatPct(proj.utilization, 0) + '"></td><td class="num">' + calc.formatYears(proj.payback) + '</td><td data-bind="sg.projStatus.' + proj.id + '">' + renderStatusPill(proj.status) + '</td></tr>'
+        );
+      }).join('') +
+      '</tbody></table></div>' +
+      '</article>' +
+      '<div><div class="section-head" style="margin-bottom:16px"><div class="eyebrow">Module 4 <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Board scorecard</h2></div>' +
+      renderScorecardBlock(results, true) +
+      '</div></div></section>'
+    );
+  }
+
+  /* ==================== ROUTE: EXPORT (#/export) ==================== */
+  function recommendedActionForStatus(status) {
+    if (status === 'Scale') return 'Release next capital tranche';
+    if (status === 'Optimize') return 'Lift utilization before scaling';
+    if (status === 'Partner/Lease') return 'Structure partner or lease';
+    return 'Hold spend until hurdles clear';
+  }
+
+  function renderExportAllocationRows(sg) {
+    var total = sg.totalCapital || 1;
+    return sg.projects
+      .map(function (p) {
+        var share = (p.capital / total) * 100;
+        return (
+          '<tr>' +
+          '<td><strong>' + p.name + '</strong></td>' +
+          '<td class="num">' + calc.formatBillions(p.capital, 0) + '</td>' +
+          '<td class="num">' + calc.formatPct(share, 1) + '</td>' +
+          '<td class="num">' + calc.formatPct(p.utilization, 0) + ' <span class="muted">(&ge;' + sg.utilHurdle + '%)</span></td>' +
+          '<td class="num">' + calc.formatYears(p.payback) + ' <span class="muted">(&le;' + sg.paybackHurdle.toFixed(1) + ')</span></td>' +
+          '<td>' + renderStatusPill(p.status) + '</td>' +
+          '<td>' + recommendedActionForStatus(p.status) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+  }
+
+  function buildCsvExport(state, results) {
+    var sg = results.stageGates;
+    var lines = ['Project,Capital ($B),Share (%),Utilization (%),Utilization Hurdle (%),Payback (yrs),Payback Hurdle (yrs),Status,Recommended Action'];
+    sg.projects.forEach(function (p) {
+      var share = sg.totalCapital > 0 ? ((p.capital / sg.totalCapital) * 100).toFixed(1) : '0.0';
+      lines.push(['"' + p.name + '"', p.capital, share, p.utilization, sg.utilHurdle, p.payback.toFixed(1), sg.paybackHurdle.toFixed(1), p.status, '"' + recommendedActionForStatus(p.status) + '"'].join(','));
+    });
+    return lines.join('\n');
+  }
+
+  function buildBoardBriefMarkdown(state, results) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var rs = results.revenueStreams;
+    var sc = results.scorecard;
+
+    return [
+      '# Meta Optimora — Board & Capital Allocation Brief',
+      '',
+      '**One-line question:** How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?',
+      '**Board verdict (Illustrative):** ' + sc.verdict,
+      '',
+      '## Key Model Outputs (Illustrative except ~$135B investment & 5–8% headroom range)',
+      '- **Cash headroom:** ' + calc.formatBillions(hr.headroomUSD, 1) + ' (' + calc.formatPct(hr.headroomPct, 1) + ' of ' + calc.formatBillions(hr.capexBase, 0) + ' capex; ' + hr.band + ')',
+      '- **Workload router:** ' + calc.formatDollars(rt.baselinePer1k) + ' baseline vs. ' + calc.formatDollars(rt.routedPer1k) + ' routed per 1k tasks (' + (rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' saving') + ')',
+      '- **AI revenue streams (combined):** ' + calc.formatBillions(rs.totalB, 1) + ' / yr',
+      '- **Capital released (Scale):** ' + calc.formatBillions(sg.capitalReleasedNow, 0) + ' (' + sg.counts.Scale + ' projects)',
+      '- **Capital paused or deferred:** ' + calc.formatBillions(sg.capitalDeferred, 0) + ' (' + (sg.counts.Pause + sg.counts['Partner/Lease']) + ' projects)',
+      '',
+      '## Capital Allocation Schedule',
+      sg.projects.map(function (p) { return '- **' + p.name + '** (' + calc.formatBillions(p.capital, 0) + '): ' + p.status + ' — ' + recommendedActionForStatus(p.status); }).join('\n'),
+      '',
+      '---',
+      DISCLAIMER_TEXT
+    ].join('\n');
+  }
+
+  function renderExport(state, results) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var rs = results.revenueStreams;
+    var showAll = uiLocal.activeDeckSlide === 'all';
+
+    return (
+      '<section class="section">' +
+      '<div class="container">' +
+      '<div class="section-head section-head--split">' +
+      '<div><span class="eyebrow">Board &amp; capital export &middot; <span class="tag">Illustrative</span></span><h1 tabindex="-1">Capital allocation &amp; board deck.</h1><p class="lead">Live executive summary and four-slide board presentation built from your current model settings.</p></div>' +
+      '<div class="btn-group">' +
+      '<button type="button" class="btn btn--primary btn--sm" data-copy="brief">Copy board brief (Markdown)</button>' +
+      '<button type="button" class="btn btn--secondary btn--sm" data-copy="csv">Copy allocation table (CSV)</button>' +
+      '<a class="btn btn--ghost btn--sm" href="#/model">Edit model inputs</a>' +
+      '</div></div>' +
+      '<p id="export-copy-status" class="copy-feedback" aria-live="polite" style="min-height:24px;margin-bottom:16px"></p>' +
+      '<article class="card card--spacious" style="margin-bottom:48px">' +
+      '<div class="card-header"><div><div class="eyebrow">Schedule 01 <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Capital allocation by stage gate</h2></div><div class="stat-label num">Hurdles: &ge;' + sg.utilHurdle + '% utilization &middot; &le;' + sg.paybackHurdle.toFixed(1) + ' yrs payback</div></div>' +
+      '<div data-bind="sg.capitalBar" style="margin-bottom:20px">' + renderStageCapitalBar(sg) + '</div>' +
+      '<div class="table-wrap"><table><thead><tr><th>Project</th><th>Capital</th><th>Share</th><th>Utilization</th><th>Payback</th><th>Status</th><th>Governance action</th></tr></thead><tbody data-bind="ex.allocRows">' + renderExportAllocationRows(sg) + '</tbody></table></div>' +
+      '</article>' +
+      '<div>' +
+      '<div class="deck-toolbar"><div><div class="eyebrow">Presentation deck <span class="tag">Illustrative</span></div><h2 style="font-size:1.5rem;margin:0">Board presentation preview (4 slides)</h2></div>' +
+      '<div class="tab-group" role="tablist" aria-label="Board presentation slides">' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeDeckSlide === '1' ? 'btn--primary' : 'btn--secondary') + '" data-slide-tab="1">Slide 1</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeDeckSlide === '2' ? 'btn--primary' : 'btn--secondary') + '" data-slide-tab="2">Slide 2</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeDeckSlide === '3' ? 'btn--primary' : 'btn--secondary') + '" data-slide-tab="3">Slide 3</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeDeckSlide === '4' ? 'btn--primary' : 'btn--secondary') + '" data-slide-tab="4">Slide 4</button>' +
+      '<button type="button" class="btn btn--sm ' + (uiLocal.activeDeckSlide === 'all' ? 'btn--primary' : 'btn--ghost') + '" data-slide-tab="all">All slides</button>' +
+      '</div></div>' +
+      '<article class="deck-slide" data-slide-panel="1"' + (!showAll && uiLocal.activeDeckSlide !== '1' ? ' hidden' : '') + '><div class="deck-slide-header"><span class="eyebrow" style="margin:0">Slide 01 / 04 &middot; Executive Thesis</span><span class="tag">Meta Optimora</span></div><div class="grid-12" style="align-items:center"><div class="col-7"><h3 class="serif" style="font-size:clamp(1.5rem,2.4vw,2rem)">Scale AI without scaling the risk.</h3><p class="lead">How can Meta scale its AI infrastructure without sacrificing profitability and financial stability?</p><p class="muted">Meta is deploying ~$135' + calc.THIN_SPACE + 'B in AI infrastructure. Optimora links GPU utilization, workload routing, and stage-gated capital directly to free cash flow.</p></div><div class="col-5 card"><div class="eyebrow">Target cash headroom <span class="tag">Illustrative</span></div><div class="stat-value stat-value--accent num" data-bind="hr.headroomUSD">' + calc.formatBillions(hr.headroomUSD, 1) + '</div><div class="stat-label num" data-bind="hr.headroomPctLine">' + calc.formatPct(hr.headroomPct, 1) + ' &middot; ' + hr.band + '</div></div></div><div class="deck-slide-footer"><span>Source brief: ~$135B investment &amp; 5–8% headroom target</span><span>1</span></div></article>' +
+      '<article class="deck-slide" data-slide-panel="2"' + (!showAll && uiLocal.activeDeckSlide !== '2' ? ' hidden' : '') + '><div class="deck-slide-header"><span class="eyebrow" style="margin:0">Slide 02 / 04 &middot; Operating Model</span><span class="tag">Prove &rarr; Scale &rarr; Optimize</span></div><div class="grid-12"><div class="col-4 card"><h3>1. Reduce cost</h3><p class="muted">Raise cluster utilization, route routine inference to smaller models, and time builds to demand.</p></div><div class="col-4 card"><h3>2. Increase revenue</h3><p class="muted">Monetize AI earlier via smarter ads, WhatsApp business assistants, and premium AI services.</p></div><div class="col-4 card"><h3>3. Protect cash flow</h3><p class="muted">Gate every capital tranche on utilization and payback hurdles before releasing funds.</p></div></div><div class="deck-slide-footer"><span>Every computing resource creates measurable business value.</span><span>2</span></div></article>' +
+      '<article class="deck-slide" data-slide-panel="3"' + (!showAll && uiLocal.activeDeckSlide !== '3' ? ' hidden' : '') + '><div class="deck-slide-header"><span class="eyebrow" style="margin:0">Slide 03 / 04 &middot; Efficiency &amp; Capital Mix</span><span class="tag">Illustrative</span></div><div class="grid-12"><div class="col-4 card"><div class="eyebrow">Workload router</div><div class="stat-value num" data-bind="rt.summarySaving">' + (rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' lower cost') + '</div><div class="stat-label num">' + calc.formatDollars(rt.baselinePer1k) + ' &rarr; ' + calc.formatDollars(rt.routedPer1k) + ' per 1k tasks</div></div><div class="col-4 card"><div class="eyebrow">3-Stream AI Revenue</div><div class="stat-value stat-value--accent num" data-bind="rs.totalB">' + calc.formatBillions(rs.totalB, 1) + '</div><div class="stat-label">Combined annual illustrative total</div></div><div class="col-4 card"><div class="eyebrow">Capital released now</div><div class="stat-value num" data-bind="sc.capitalReleased">' + calc.formatBillions(sg.capitalReleasedNow, 0) + '</div><div class="stat-label num" data-bind="sc.capitalDeferred">Deferred/Paused: ' + calc.formatBillions(sg.capitalDeferred, 0) + '</div></div></div><div class="deck-slide-footer"><span>All figures other than the stated $135B investment are illustrative.</span><span>3</span></div></article>' +
+      '<article class="deck-slide" data-slide-panel="4"' + (!showAll && uiLocal.activeDeckSlide !== '4' ? ' hidden' : '') + '><div class="deck-slide-header"><span class="eyebrow" style="margin:0">Slide 04 / 04 &middot; Board Scorecard &amp; Decision</span><span class="tag">Illustrative</span></div><div>' + renderScorecardBlock(results, false) + '<p class="muted" style="margin-top:16px;font-size:0.875rem">' + DISCLAIMER_TEXT + '</p></div><div class="deck-slide-footer"><span>Prepared by [Team name] &middot; 2026</span><span>4</span></div></article>' +
+      '</div></div></section>'
+    );
+  }
+
+  /* ==================== ROUTE: ABOUT (#/about) ==================== */
+  function renderAbout() {
+    return (
+      '<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">About the prototype</span><h1 tabindex="-1">Concept, assumptions, and scope.</h1></div>' +
+      '<div class="grid-12">' +
+      '<article class="col-4 card"><span class="eyebrow">Concept</span><h3>Proposed operating model</h3><p class="muted">Meta Optimora is a proposed operating model for scaling AI infrastructure responsibly while protecting operating margins and free cash flow.</p></article>' +
+      '<article class="col-4 card"><span class="eyebrow">Assumptions</span><h3>Brief vs. illustrative</h3><p class="muted">The ~$135' + calc.THIN_SPACE + 'B investment figure and the 5–8% headroom target come from the source brief. All project sizes, paybacks, model costs, and pass rates are illustrative placeholders.</p></article>' +
+      '<article class="col-4 card"><span class="eyebrow">Team</span><h3>Prepared by [Team name]</h3><p class="muted">Edit this placeholder in index.html and js/ui.js before presenting to a board or jury.</p></article>' +
+      '</div>' +
+      '<div class="card" style="margin-top:24px"><div class="eyebrow">Disclaimer</div><p>' + DISCLAIMER_TEXT + '</p></div>' +
+      '</div></section>'
+    );
+  }
+
+  /* ==================== LIVE BINDING UPDATES ==================== */
+  function setBind(key, html, isText) {
+    document.querySelectorAll('[data-bind="' + key + '"]').forEach(function (node) {
+      if (isText) node.textContent = html;
+      else node.innerHTML = html;
+    });
+  }
+
+  function syncInputs(state) {
+    var map = {
+      'hr-capexBase': state.headroom.capexBase,
+      'hr-utilization': state.headroom.utilization,
+      'hr-routing': state.headroom.routing,
+      'hr-timing': state.headroom.timing,
+      'rt-sharePct': state.router.sharePct,
+      'rt-passRatePct': state.router.passRatePct,
+      'rt-costLarge': state.router.costLarge,
+      'rt-costSmall': state.router.costSmall,
+      'sg-utilHurdle': state.stageGates.utilHurdle,
+      'sg-paybackHurdle': state.stageGates.paybackHurdle,
+      'cb-ocf': state.cashBridge.operatingCashFlowB,
+      'roi-util': state.roiCalc.utilizationPct,
+      'roi-revUnit': state.roiCalc.revPerComputeUnit
+    };
+    Object.keys(map).forEach(function (action) {
+      document.querySelectorAll('[data-action="' + action + '"]').forEach(function (el) {
+        if (document.activeElement !== el) el.value = String(map[action]);
+      });
+    });
+
+    var activeStream = state.revenueStreams[uiLocal.activeRevTab] || state.revenueStreams.ads;
+    var rsMap = { 'rs-adopt': activeStream.adoptionPct, 'rs-price': activeStream.pricePerUnit, 'rs-vol': activeStream.volumeM };
+    Object.keys(rsMap).forEach(function (action) {
+      document.querySelectorAll('[data-action="' + action + '"]').forEach(function (el) {
+        if (document.activeElement !== el) el.value = String(rsMap[action]);
+      });
+    });
+
+    state.stageGates.projects.forEach(function (proj) {
+      var el = document.querySelector('[data-action="sg-proj"][data-project-id="' + proj.id + '"]');
+      if (el && document.activeElement !== el) el.value = String(proj.utilization);
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      var isCurrent = btn.getAttribute('data-preset') === state.preset;
+      btn.classList.toggle('btn--primary', isCurrent);
+      btn.classList.toggle('btn--secondary', !isCurrent);
+    });
+  }
+
+  function updateLiveBindings(state, results) {
+    var hr = results.headroom;
+    var rt = results.router;
+    var sg = results.stageGates;
+    var rs = results.revenueStreams;
+    var cb = results.cashBridge;
+    var roi = results.roiPayback;
+    var sc = results.scorecard;
+    var activeStream = rs.items[uiLocal.activeRevTab] || rs.items.ads;
+
+    syncInputs(state);
+
+    /* Sticky mini dash */
+    setBind('mini.headroom', calc.formatBillions(hr.headroomUSD, 1), true);
+    setBind('mini.routing', rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' saved', true);
+    setBind('mini.scale', calc.formatBillions(sg.capitalReleasedNow, 0), true);
+
+    /* Hero & Headroom */
+    setBind('hero.band', hr.band, true);
+    setBind('hero.headroomUSD', calc.formatBillions(hr.headroomUSD, 1), true);
+    setBind('hero.headroomPct', calc.formatPct(hr.headroomPct, 1) + ' of capex', true);
+    setBind('hr.capexBase', calc.formatBillions(hr.capexBase, 0), true);
+    setBind('hr.utilization', calc.formatPct(hr.utilization, 1), true);
+    setBind('hr.routing', calc.formatPct(hr.routing, 1), true);
+    setBind('hr.timing', calc.formatPct(hr.timing, 1), true);
+    setBind('hr.headroomUSD', calc.formatBillions(hr.headroomUSD, 1), true);
+    setBind('hr.headroomPctLine', calc.formatPct(hr.headroomPct, 1) + ' \u00b7 ' + hr.band, true);
+
+    var gaugePct = Math.min(100, Math.max(0, (hr.headroomPct / 18) * 100));
+    document.querySelectorAll('[data-bind="hr.gaugeFill"]').forEach(function (el) { el.style.width = gaugePct.toFixed(1) + '%'; });
+    document.querySelectorAll('[data-bind="hr.gaugeMarker"]').forEach(function (el) { el.style.left = gaugePct.toFixed(1) + '%'; });
+
+    /* Router */
+    setBind('rt.sharePct', calc.formatPct(rt.sharePct, 0), true);
+    setBind('rt.passRatePct', calc.formatPct(rt.passRatePct, 0), true);
+    setBind('rt.costLarge', calc.formatDollars(rt.costLarge, 3), true);
+    setBind('rt.costSmall', calc.formatDollars(rt.costSmall, 4), true);
+    setBind('rt.baseline', calc.formatDollars(rt.baselinePer1k), true);
+    setBind('rt.routed', calc.formatDollars(rt.routedPer1k), true);
+    setBind('rt.savingUSD', calc.formatDollars(rt.savingPer1k), true);
+    setBind('rt.savingLine', 'Saved per 1k tasks (' + calc.formatPct(rt.savingPct, 0) + ')', true);
+    setBind('rt.summarySaving', rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' lower cost', true);
+    setBind('rt.breakEven', calc.formatPct(rt.breakEvenPassPct, 0), true);
+    setBind('rt.bars', renderRouterBars(rt), false);
+    setBind('rt.curve', renderRouterSensitivitySvg(rt), false);
+    setBind('rt.banners', renderRouterBanners(rt), false);
+
+    /* Stage gates & Kanban */
+    setBind('sg.utilHurdle', calc.formatPct(sg.utilHurdle, 0), true);
+    setBind('sg.paybackHurdle', calc.formatYears(sg.paybackHurdle), true);
+    setBind('sg.summaryRows', renderStageRowsSummary(sg), false);
+    setBind('ex.allocRows', renderExportAllocationRows(sg), false);
+    setBind('sg.capitalBar', renderStageCapitalBar(sg), false);
+    setBind('sg.kanban', renderKanbanBoard(sg), false);
+    sg.projects.forEach(function (proj) {
+      setBind('sg.projVal.' + proj.id, calc.formatPct(proj.utilization, 0), true);
+      setBind('sg.projStatus.' + proj.id, renderStatusPill(proj.status), false);
+    });
+
+    /* Revenue streams */
+    setBind('rs.totalB', calc.formatBillions(rs.totalB, 1), true);
+    setBind('rs.activeRev', calc.formatBillions(activeStream.revenueB, 1), true);
+    setBind('rs.adopt', calc.formatPct(activeStream.adoptionPct, 0), true);
+    setBind('rs.price', calc.formatDollars(activeStream.pricePerUnit, 0), true);
+    setBind('rs.vol', activeStream.volumeM + 'M', true);
+    setBind('rs.bars', renderRevenueBars(rs), false);
+
+    /* Cash bridge & ROI */
+    setBind('cb.ocf', calc.formatBillions(cb.operatingCashFlowB, 0), true);
+    setBind('cb.netFcf', calc.formatBillions(cb.netFcfB, 1), true);
+    setBind('cb.svg', renderWaterfallSvg(cb), false);
+    setBind('roi.util', calc.formatPct(roi.utilizationPct, 0), true);
+    setBind('roi.revUnit', roi.revPerComputeUnit.toFixed(2) + 'x', true);
+    setBind('roi.payback', calc.formatYears(roi.paybackYears), true);
+    setBind('roi.breakeven', roi.breakEvenYear ? 'Break-even Yr ' + roi.breakEvenYear.toFixed(1) : 'Beyond 5-yr horizon', true);
+    setBind('roi.svg', renderRoiCurveSvg(roi), false);
+
+    /* BMC & Scorecard */
+    setBind('bmc.detail', renderBmcDetail(uiLocal.activeBmc, results), false);
+    setBind('sc.headroomUSD', calc.formatBillions(hr.headroomUSD, 1), true);
+    setBind('sc.headroomBand', hr.band, true);
+    setBind('sc.routingSaving', rt.falseEconomy ? 'False economy' : calc.formatPct(rt.savingPct, 0) + ' saved', true);
+    setBind('sc.capitalReleased', calc.formatBillions(sg.capitalReleasedNow, 0), true);
+    setBind('sc.scaleCount', sg.counts.Scale + ' projects in Scale', true);
+    setBind('sc.capitalDeferred', calc.formatBillions(sg.capitalDeferred, 0), true);
+    setBind('sc.deferredCount', (sg.counts.Pause + sg.counts['Partner/Lease']) + ' projects gated', true);
+    setBind('sc.verdict', sc.verdict, true);
+    setBind('sc.statusSummary', renderStatusPill(sc.verdictTone === 'positive' ? 'Scale' : sc.verdictTone === 'warning' ? 'Optimize' : 'Pause'), false);
+  }
+
+  function renderRoute(route) {
+    var main = document.getElementById('main-content');
+    if (!main) return;
+    var state = stateApi.getState();
+    var results = stateApi.getResults();
+
+    renderMiniDash(state, results);
+
+    if (route === '#/platform') main.innerHTML = renderPlatform();
+    else if (route === '#/how-it-works') main.innerHTML = renderHowItWorks();
+    else if (route === '#/model') main.innerHTML = renderModel(state, results);
+    else if (route === '#/export') main.innerHTML = renderExport(state, results);
+    else if (route === '#/about') main.innerHTML = renderAbout();
+    else main.innerHTML = renderHome(state, results);
+  }
+
+  function refreshGuidedDemo() {
+    var state = stateApi.getState();
+    var results = stateApi.getResults();
+    setBind('demo.body', renderGuidedDemoBody(state, results), false);
+    var fill = document.querySelector('[data-bind="demo.progress"]');
+    if (fill) fill.style.width = uiLocal.guidedStep * 25 + '%';
+    document.querySelectorAll('[data-demo-step]').forEach(function (btn) {
+      var s = Number(btn.getAttribute('data-demo-step'));
+      btn.classList.toggle('btn--primary', s === uiLocal.guidedStep);
+      btn.classList.toggle('btn--secondary', s !== uiLocal.guidedStep);
+    });
+    var prev = document.querySelector('[data-demo-nav="prev"]');
+    var next = document.querySelector('[data-demo-nav="next"]');
+    if (prev) prev.disabled = uiLocal.guidedStep === 1;
+    if (next) next.disabled = uiLocal.guidedStep === 4;
+  }
+
+  function bindEvents() {
+    document.addEventListener('input', function (event) {
+      var target = event.target;
+      var action = target.getAttribute('data-action');
+      if (!action) return;
+
+      var val = target.value;
+      if (action === 'hr-capexBase') stateApi.setHeadroomField('capexBase', val);
+      else if (action === 'hr-utilization') stateApi.setHeadroomField('utilization', val);
+      else if (action === 'hr-routing') stateApi.setHeadroomField('routing', val);
+      else if (action === 'hr-timing') stateApi.setHeadroomField('timing', val);
+      else if (action === 'rt-sharePct') stateApi.setRouterField('sharePct', val);
+      else if (action === 'rt-passRatePct') stateApi.setRouterField('passRatePct', val);
+      else if (action === 'rt-costLarge') stateApi.setRouterField('costLarge', val);
+      else if (action === 'rt-costSmall') stateApi.setRouterField('costSmall', val);
+      else if (action === 'sg-utilHurdle') stateApi.setHurdleField('utilHurdle', val);
+      else if (action === 'sg-paybackHurdle') stateApi.setHurdleField('paybackHurdle', val);
+      else if (action === 'sg-proj') stateApi.setProjectUtilization(target.getAttribute('data-project-id'), val);
+      else if (action === 'rs-adopt') stateApi.setStreamField(uiLocal.activeRevTab, 'adoptionPct', val);
+      else if (action === 'rs-price') stateApi.setStreamField(uiLocal.activeRevTab, 'pricePerUnit', val);
+      else if (action === 'rs-vol') stateApi.setStreamField(uiLocal.activeRevTab, 'volumeM', val);
+      else if (action === 'cb-ocf') stateApi.setCashBridgeField('operatingCashFlowB', val);
+      else if (action === 'roi-util') stateApi.setRoiField('utilizationPct', val);
+      else if (action === 'roi-revUnit') stateApi.setRoiField('revPerComputeUnit', val);
+
+      target.setAttribute('aria-valuetext', target.value);
+    });
+
+    document.addEventListener('change', function (event) {
+      var sel = event.target.closest('[data-compare]');
+      if (!sel) return;
+      if (sel.getAttribute('data-compare') === 'a') uiLocal.compareA = sel.value;
+      else uiLocal.compareB = sel.value;
+      setBind('compare.rows', renderCompareRows(), false);
+    });
+
+    document.addEventListener('click', function (event) {
+      var presetBtn = event.target.closest('[data-preset]');
+      if (presetBtn) {
+        stateApi.applyPreset(presetBtn.getAttribute('data-preset'));
+        return;
+      }
+      var resetBtn = event.target.closest('[data-action="reset"]');
+      if (resetBtn) {
+        stateApi.resetState();
+        return;
+      }
+      var startDemo = event.target.closest('[data-action="start-demo"]');
+      if (startDemo) {
+        uiLocal.guidedStep = 1;
+        refreshGuidedDemo();
+        var el = document.getElementById('guided-demo');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      var demoStep = event.target.closest('[data-demo-step]');
+      if (demoStep) {
+        uiLocal.guidedStep = Number(demoStep.getAttribute('data-demo-step'));
+        refreshGuidedDemo();
+        return;
+      }
+      var demoNav = event.target.closest('[data-demo-nav]');
+      if (demoNav) {
+        var dir = demoNav.getAttribute('data-demo-nav');
+        uiLocal.guidedStep = dir === 'next' ? Math.min(4, uiLocal.guidedStep + 1) : Math.max(1, uiLocal.guidedStep - 1);
+        refreshGuidedDemo();
+        return;
+      }
+      var bmcBtn = event.target.closest('[data-bmc]');
+      if (bmcBtn) {
+        uiLocal.activeBmc = bmcBtn.getAttribute('data-bmc');
+        document.querySelectorAll('[data-bmc]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-bmc') === uiLocal.activeBmc ? 'true' : 'false');
+        });
+        setBind('bmc.detail', renderBmcDetail(uiLocal.activeBmc, stateApi.getResults()), false);
+        return;
+      }
+      var revTab = event.target.closest('[data-rev-tab]');
+      if (revTab) {
+        uiLocal.activeRevTab = revTab.getAttribute('data-rev-tab');
+        document.querySelectorAll('[data-rev-tab]').forEach(function (t) {
+          var match = t.getAttribute('data-rev-tab') === uiLocal.activeRevTab;
+          t.classList.toggle('btn--primary', match);
+          t.classList.toggle('btn--secondary', !match);
+        });
+        var res = stateApi.getResults();
+        setBind('rs.sliders', renderStreamSliders(res.revenueStreams.items[uiLocal.activeRevTab]), false);
+        return;
+      }
+      var cmpBtn = event.target.closest('[data-action="toggle-compare"]');
+      if (cmpBtn) {
+        uiLocal.compareOpen = !uiLocal.compareOpen;
+        cmpBtn.setAttribute('aria-expanded', uiLocal.compareOpen ? 'true' : 'false');
+        cmpBtn.classList.toggle('btn--primary', uiLocal.compareOpen);
+        cmpBtn.classList.toggle('btn--ghost', !uiLocal.compareOpen);
+        var drawer = document.getElementById('compare-drawer');
+        if (drawer) drawer.hidden = !uiLocal.compareOpen;
+        return;
+      }
+      var dlBtn = event.target.closest('[data-action="download-summary"]');
+      if (dlBtn) {
+        var st = stateApi.getState();
+        var res2 = stateApi.getResults();
+        var md = buildBoardBriefMarkdown(st, res2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).catch(function () {});
+        }
+        window.location.hash = '#/export';
+        return;
+      }
+      var slideTab = event.target.closest('[data-slide-tab]');
+      if (slideTab) {
+        uiLocal.activeDeckSlide = slideTab.getAttribute('data-slide-tab');
+        var showAll = uiLocal.activeDeckSlide === 'all';
+        document.querySelectorAll('[data-slide-tab]').forEach(function (tab) {
+          var isMatch = tab.getAttribute('data-slide-tab') === uiLocal.activeDeckSlide;
+          var isAll = tab.getAttribute('data-slide-tab') === 'all';
+          tab.classList.toggle('btn--primary', isMatch);
+          tab.classList.toggle('btn--secondary', !isMatch && !isAll);
+          tab.classList.toggle('btn--ghost', !isMatch && isAll);
+        });
+        document.querySelectorAll('[data-slide-panel]').forEach(function (panel) {
+          panel.hidden = !showAll && panel.getAttribute('data-slide-panel') !== uiLocal.activeDeckSlide;
+        });
+        return;
+      }
+      var copyBtn = event.target.closest('[data-copy]');
+      if (copyBtn) {
+        var mode = copyBtn.getAttribute('data-copy');
+        var st3 = stateApi.getState();
+        var res3 = stateApi.getResults();
+        var text = mode === 'csv' ? buildCsvExport(st3, res3) : buildBoardBriefMarkdown(st3, res3);
+        var statusEl = document.getElementById('export-copy-status');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              if (statusEl) statusEl.textContent = mode === 'csv' ? 'Copied capital allocation CSV to clipboard.' : 'Copied board brief Markdown to clipboard.';
+            },
+            function () {
+              if (statusEl) statusEl.textContent = 'Clipboard unavailable in this browser context.';
+            }
+          );
+        }
+      }
+    });
+
+    /* Drag and drop for Capital Gate Board */
+    document.addEventListener('dragstart', function (event) {
+      var card = event.target.closest('[data-drag-project]');
+      if (!card) return;
+      uiLocal.dragProjectId = card.getAttribute('data-drag-project');
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', uiLocal.dragProjectId);
+      }
+    });
+
+    document.addEventListener('dragover', function (event) {
+      var col = event.target.closest('[data-drop-status]');
+      if (!col) return;
+      event.preventDefault();
+      col.classList.add('is-drag-over');
+    });
+
+    document.addEventListener('dragleave', function (event) {
+      var col = event.target.closest('[data-drop-status]');
+      if (col) col.classList.remove('is-drag-over');
+    });
+
+    document.addEventListener('drop', function (event) {
+      var col = event.target.closest('[data-drop-status]');
+      if (!col) return;
+      event.preventDefault();
+      col.classList.remove('is-drag-over');
+      var projId = uiLocal.dragProjectId || (event.dataTransfer ? event.dataTransfer.getData('text/plain') : '');
+      var targetStatus = col.getAttribute('data-drop-status');
+      if (projId && targetStatus) {
+        stateApi.moveProjectToStatus(projId, targetStatus);
+      }
+      uiLocal.dragProjectId = null;
+    });
+
+    stateApi.subscribe(updateLiveBindings);
+  }
+
+  root.Optimora = root.Optimora || {};
+  root.Optimora.ui = {
+    renderRoute: renderRoute,
+    bindEvents: bindEvents,
+    DISCLAIMER_TEXT: DISCLAIMER_TEXT
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script defer data-stitch-original-src="2031d094881a6e54===js/router.js">/* Meta Optimora — Hash Router, Focus Management & Mobile Menu */
+(function (root) {
+  'use strict';
+
+  var ROUTES = {
+    '#/': { title: 'Meta Optimora \u2014 AI Infrastructure & Financial Optimization' },
+    '#/platform': { title: 'Platform \u2014 Meta Optimora' },
+    '#/how-it-works': { title: 'How It Works \u2014 Meta Optimora' },
+    '#/model': { title: 'Interactive Model \u2014 Meta Optimora' },
+    '#/export': { title: 'Board & Capital Export \u2014 Meta Optimora' },
+    '#/about': { title: 'About \u2014 Meta Optimora' }
+  };
+
+  function normalizeRoute(hash) {
+    if (!hash || hash === '#' || hash === '#/') return '#/';
+    return ROUTES[hash] ? hash : '#/';
+  }
+
+  function updateActiveLinks(route) {
+    var links = document.querySelectorAll('[data-route-link]');
+    links.forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (href === route) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function closeMobileMenu() {
+    var panel = document.getElementById('mobile-menu');
+    var toggle = document.getElementById('mobile-menu-toggle');
+    if (panel && !panel.hidden) {
+      panel.hidden = true;
+    }
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function handleRouteChange(shouldFocus) {
+    var route = normalizeRoute(window.location.hash);
+    document.title = ROUTES[route].title;
+    updateActiveLinks(route);
+    closeMobileMenu();
+
+    root.Optimora.ui.renderRoute(route);
+    window.scrollTo(0, 0);
+
+    if (shouldFocus) {
+      var h1 = document.querySelector('#main-content h1');
+      if (h1) {
+        h1.focus();
+      }
+    }
+  }
+
+  function initRouter() {
+    root.Optimora.theme.init();
+    root.Optimora.ui.bindEvents();
+
+    var toggle = document.getElementById('mobile-menu-toggle');
+    var panel = document.getElementById('mobile-menu');
+    if (toggle && panel) {
+      toggle.addEventListener('click', function () {
+        var isOpen = !panel.hidden;
+        panel.hidden = isOpen;
+        toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+    }
+
+    var backToTop = document.getElementById('back-to-top');
+    if (backToTop) {
+      backToTop.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo(0, 0);
+      });
+    }
+
+    window.addEventListener('hashchange', function () {
+      handleRouteChange(true);
+    });
+
+    handleRouteChange(false);
+  }
+
+  document.addEventListener('DOMContentLoaded', initRouter);
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+
+</body></html>

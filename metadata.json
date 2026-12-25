@@ -1,0 +1,8 @@
+{
+  "name": "Remix META OPTIMORA",
+  "description": "AI Infrastructure and Financial Optimization Platform – A project demonstrating intelligent data center resource allocation, cost optimization, and risk management.\n",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

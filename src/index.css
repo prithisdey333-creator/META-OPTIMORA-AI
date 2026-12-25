@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F1F1EC;
+  --text: #14181F;
+  --text-muted: #5B6472;
+  --border: #DCDCD4;
+
+  --accent: #0B5FFF;
+  --on-accent: #FFFFFF;
+  --accent-soft: #EBF2FF;
+
+  --positive: #0E8F5A;
+  --positive-soft: #E8F6EF;
+  --warning: #B7791F;
+  --warning-soft: #FDF5E6;
+  --negative: #C43D3D;
+  --negative-soft: #FCECEC;
+
+  --header-bg: rgba(250, 250, 247, 0.90);
+  --menu-shadow: 0 12px 32px rgba(20, 24, 31, 0.12);
+
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+}
+
+[data-theme="dark"],
+.dark {
+  --bg: #0E1116;
+  --surface: #161B22;
+  --surface-2: #1E242C;
+  --text: #ECEFF3;
+  --text-muted: #9AA4B2;
+  --border: #2B323C;
+
+  --accent: #5B9BFF;
+  --on-accent: #0E1116;
+  --accent-soft: #172742;
+
+  --positive: #3DD598;
+  --positive-soft: #122B22;
+  --warning: #F2B84B;
+  --warning-soft: #2E2311;
+  --negative: #FF7A7A;
+  --negative-soft: #33191B;
+
+  --header-bg: rgba(14, 17, 22, 0.90);
+  --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.02vw, 1.04rem);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.container-opt {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .container-opt {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Custom Range Sliders */
+input[type="range"].opt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+input[type="range"].opt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out);
+}
+
+input[type="range"].opt-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].opt-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-flow-line {
+    stroke-dasharray: 6 4;
+    animation: heroFlow 2.4s linear infinite;
+  }
+  @keyframes heroFlow {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+}
+
+/* Spotlight Tour Highlight */
+.tour-spotlight-target,
+.guide-spotlight-target {
+  position: relative;
+  z-index: 35;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgba(14, 17, 22, 0.42);
+  border-radius: 16px;
+  transition: box-shadow 200ms var(--ease-out);
+}
+
+/* Print-styled 1-page PDF summary */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  body {
+    background: #ffffff !important;
+    color: #14181f !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    display: block !important;
+  }
+}

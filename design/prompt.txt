@@ -1,0 +1,1 @@
+build this as a responsive react website with working interactive calculators , light and dark themes,and mainly keep the design as shown You can hotlink images from the html
